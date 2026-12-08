@@ -3,6 +3,8 @@ from math import isfinite
 
 from .initialization.sampling import BUILTIN_INITIALIZERS
 
+FIXED_DATASET_SIZES = {"cloud": 1024, "norm25": 10000, "spam": 4601, "spam_features": 4601, "intrusion": 494019}
+
 
 def _check(condition, message):
     if not condition:
@@ -16,7 +18,8 @@ def load_config(path):
     name, dataset, cluster_counts, methods = (config[key] for key in ("name", "dataset", "k", "methods"))
     _check(isinstance(name, str) and name and name.isascii()
            and all(c.isalnum() or c in "_-" for c in name), "name must be a simple directory name")
-    _check(dataset in ("cloud", "norm25", "mixture"), "dataset must be cloud, norm25, or mixture")
+    available_datasets = (*FIXED_DATASET_SIZES, "mixture")
+    _check(dataset in available_datasets, f"dataset must be one of {', '.join(available_datasets)}")
     _check(isinstance(cluster_counts, list) and cluster_counts
            and all(type(k) is int and k > 0 for k in cluster_counts)
            and len(set(cluster_counts)) == len(cluster_counts), "k must list distinct positive integers")
@@ -39,7 +42,9 @@ def load_config(path):
     local_trials = config.get("greedy_local_trials")
     _check(local_trials is None or type(local_trials) is int and local_trials > 0,
            "greedy_local_trials must be a positive integer")
-    allowed = base | {"cap_factor", "greedy_local_trials", "initializers"}
+    _check(config.get("optimizer", "lloyd") in ("lloyd", "compressed_lloyd"),
+           "optimizer must be lloyd or compressed_lloyd")
+    allowed = base | {"cap_factor", "greedy_local_trials", "initializers", "optimizer"}
     if dataset == "mixture":
         allowed |= {"scenarios", "data_seeds", "n_inliers"}
         _validate_mixture(config)
@@ -48,7 +53,7 @@ def load_config(path):
         _check("paper_reference" not in config or isinstance(config["paper_reference"], str),
                "paper_reference must be a JSON path relative to the config")
         _check("oracle" not in methods, "oracle is available on mixture experiments")
-        n = 1024 if dataset == "cloud" else 10000
+        n = FIXED_DATASET_SIZES[dataset]
         _check(max(cluster_counts) <= n, "k cannot exceed the dataset size")
     _check(config.keys() <= allowed, f"Unknown config fields: {sorted(config.keys() - allowed)}")
     return config

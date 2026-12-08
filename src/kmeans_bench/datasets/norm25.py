@@ -3,9 +3,8 @@ from math import exp
 
 import numpy as np
 
+from . import ARCHIVE_URL
 from .model import Dataset
-
-ARCHIVE_URL = "https://web.archive.org/web/20120403105204id_/http://www.stanford.edu/~darthur/kMeansppTest.zip"
 
 
 def _microsoft_rand(seed):

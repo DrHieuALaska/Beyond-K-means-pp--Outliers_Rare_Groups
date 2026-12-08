@@ -1,0 +1,10 @@
+{
+  "name": "spam",
+  "dataset": "spam",
+  "k": [10, 25, 50],
+  "methods": ["uniform", "kmeans_pp"],
+  "trials": 20,
+  "run_seed": 2007,
+  "max_iter": 300,
+  "paper_reference": "paper_tables.json"
+}

@@ -32,5 +32,39 @@
       "min_final_sse_per_point": [1407, 23.07],
       "mean_total_time_s": [0.16, 41.99]
     }
+  },
+  "spam": {
+    "10": {
+      "mean_final_sse_per_point": [36980, 49.43],
+      "min_final_sse_per_point": [36840, 54.59],
+      "mean_total_time_s": [2.36, 69.00]
+    },
+    "25": {
+      "mean_final_sse_per_point": [32880, 88.76],
+      "min_final_sse_per_point": [32800, 89.58],
+      "mean_total_time_s": [7.36, 79.84]
+    },
+    "50": {
+      "mean_final_sse_per_point": [31830, 95.35],
+      "min_final_sse_per_point": [23840, 94.30],
+      "mean_total_time_s": [12.20, 75.76]
+    }
+  },
+  "intrusion": {
+    "10": {
+      "mean_final_sse_per_point": [338700000, 93.37],
+      "min_final_sse_per_point": [320600000, 94.40],
+      "mean_total_time_s": [63.94, 44.49]
+    },
+    "25": {
+      "mean_final_sse_per_point": [314900000, 99.20],
+      "min_final_sse_per_point": [310000000, 99.32],
+      "mean_total_time_s": [257.34, 49.19]
+    },
+    "50": {
+      "mean_final_sse_per_point": [307900000, 99.84],
+      "min_final_sse_per_point": [307600000, 99.87],
+      "mean_total_time_s": [917.00, 66.70]
+    }
   }
 }

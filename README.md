@@ -1,6 +1,6 @@
 # k-means++ reproduction and robustness benchmark
 
-This project reproduces the Cloud and Norm25 experiments from Arthur and Vassilvitskii's 2007 paper and studies how different seeding methods handle remote outliers and genuine rare clusters. Every experiment runs from a JSON config and saves one row per trial.
+This project reproduces the Cloud, Norm25, Intrusion, and Spam experiments from Arthur and Vassilvitskii's 2007 paper and studies how different seeding methods handle remote outliers and genuine rare clusters. Every experiment runs from a JSON config and saves one row per trial.
 
 ## Run the experiments
 
@@ -18,17 +18,33 @@ The package also supports a compatible dependency resolution through `python -m 
 | --- | --- | --- |
 | Cloud | `configs/reproduction/cloud.json` | Original unscaled data, 20 trials at each of `k = 10, 25, 50` |
 | Norm25 | `configs/reproduction/norm25.json` | Reconstructed historical dataset, same trial grid |
+| Spam | `configs/reproduction/spam.json` | Archived 58-column representation, same trial grid |
+| Spam features only | `configs/reproduction/spam_features.json` | 57 features with the spam target removed, same trial seeds |
+| Intrusion | `configs/reproduction/intrusion.json` | All 494,019 rows and 35 columns of the authors' archived matrix, same trial grid |
 | Remote outliers | `configs/robustness/remote_outliers.json` | Clean, single, diffuse, and compact contamination in 2D, plus selected 15D cases |
 | Rare clusters | `configs/robustness/rare_clusters.json` | Genuine groups of 0.5%, 1%, and 5%, with clean and matched-contaminant cases |
 
 ```powershell
 .venv\Scripts\python -m kmeans_bench configs/reproduction/cloud.json
 .venv\Scripts\python -m kmeans_bench configs/reproduction/norm25.json
+.venv\Scripts\python -m kmeans_bench configs/reproduction/spam.json
+.venv\Scripts\python -m kmeans_bench configs/reproduction/spam_features.json
 .venv\Scripts\python -m kmeans_bench configs/robustness/remote_outliers.json
 .venv\Scripts\python -m kmeans_bench configs/robustness/rare_clusters.json
 ```
 
 Use `--output <new-directory>` to choose a destination. By default, the runner creates `results/<name>/<UTC-run-id>/`. The first Cloud run downloads the [original UCI data file](https://archive.ics.uci.edu/ml/machine-learning-databases/undocumented/taylor/cloud.data) into `data/cache/cloud.data` and checks the raw file against a pinned SHA-256. For an offline run, place the same file in that directory or use `--data-dir` to point to an existing copy. Norm25 is generated locally.
+
+Both Spam configs download and verify the same UCI file, cached as `data/cache/spambase.data`. Its 4,601 rows were checked against the authors' archived matrix in the original order. The paper comparison keeps all 58 columns, including the binary spam target. The features-only variant removes the target and compares methods within that 57-dimensional feature space. [UCI Spambase](https://archive.ics.uci.edu/dataset/94/spambase) · [Original test archive](https://web.archive.org/web/20120403105204id_/http://www.stanford.edu/~darthur/kMeansppTest.zip)
+
+Intrusion uses the optional Numba dependency. To run it in the same environment as the other experiments, install the `intrusion` extra and start the config.
+
+```powershell
+.venv\Scripts\python -m pip install -e ".[intrusion]"
+.venv\Scripts\python -m kmeans_bench configs/reproduction/intrusion.json
+```
+
+The loader checks the authors' ZIP against a pinned SHA-256 and reads `intrusion_input.txt` from it. For an offline run, put the same ZIP in `data/cache/kMeansppTest.zip`. Intrusion seeds from the full row list and fits Lloyd on distinct rows weighted by their multiplicities. Triangle-inequality bounds skip distances when they certify the previous assignment. The optimizer uses up to four Numba threads and keeps the previous center of each empty cluster. Compression and compilation fall outside per-trial timing. [Authors' test archive](https://web.archive.org/web/20120403105204id_/http://www.stanford.edu/~darthur/kMeansppTest.zip)
 
 To replay a run, pass its saved `config.json` to the same command. Its historical reference values are copied into the result directory when applicable. The result metadata records package versions, source and dataset hashes, and the active numerical thread pools. Wall-clock measurements vary by machine and load.
 
@@ -45,7 +61,7 @@ src/kmeans_bench/
   optimization/     shared Lloyd iterations
   evaluation/       trials, metrics, summaries, and paper comparisons
 configs/
-  reproduction/     two historical configs and published table values
+  reproduction/     historical configs, Spam feature sensitivity, and published table values
   robustness/       remote-outlier and rare-cluster configs
 tests/              dataset, optimizer, and replay checks
 results/milestone/  raw results, summaries, and findings from the recorded runs
@@ -97,7 +113,7 @@ Use the optional `options` object inside a class specification to pass keyword a
 
 Cloud uses the first 1,024-row block of the UCI file. Norm25 recreates the archived generator, including its random sequence and Gaussian CDF interpolation. The archived generator assigns 400 points to each of 25 centers. At the generating centers, the reconstructed dataset gives a potential per point of 15.5698 at archived precision. [Original test archive](https://web.archive.org/web/20120403105204id_/http://www.stanford.edu/~darthur/kMeansppTest.zip)
 
-The two methods use fresh initialization seeds and the same Lloyd implementation. Lloyd stops when assignments stabilize or the config's `max_iter` is reached. It keeps the previous center of each empty cluster, whereas the historical implementation drops empty clusters. The recorded `occupied_clusters` and `converged` fields make these cases visible. The comparison uses the paper's rounded mean and minimum final SSE per point and mean total time. Interpret absolute timing differences in light of the hardware and implementation. [Paper, Tables 1–2](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf)
+The two methods use fresh initialization seeds and share the optimizer selected for each dataset. Lloyd stops when assignments stabilize or the config's `max_iter` is reached. It keeps the previous center of each empty cluster, whereas the historical implementation drops empty clusters. The recorded `occupied_clusters` and `converged` fields make these cases visible. The comparison uses the paper's rounded mean and minimum final SSE per point and mean total time. Interpret absolute timing differences in light of the hardware and implementation. [Paper, Tables 1–4](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf)
 
 ### Robustness
 

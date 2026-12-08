@@ -1,0 +1,46 @@
+{
+  "spam": {
+    "10": {
+      "mean_final_sse_per_point": [
+        36980,
+        49.43
+      ],
+      "min_final_sse_per_point": [
+        36840,
+        54.59
+      ],
+      "mean_total_time_s": [
+        2.36,
+        69.0
+      ]
+    },
+    "25": {
+      "mean_final_sse_per_point": [
+        32880,
+        88.76
+      ],
+      "min_final_sse_per_point": [
+        32800,
+        89.58
+      ],
+      "mean_total_time_s": [
+        7.36,
+        79.84
+      ]
+    },
+    "50": {
+      "mean_final_sse_per_point": [
+        31830,
+        95.35
+      ],
+      "min_final_sse_per_point": [
+        23840,
+        94.3
+      ],
+      "mean_total_time_s": [
+        12.2,
+        75.76
+      ]
+    }
+  }
+}

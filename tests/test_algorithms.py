@@ -1,4 +1,5 @@
 import unittest
+from importlib.util import find_spec
 
 import numpy as np
 
@@ -7,6 +8,24 @@ from kmeans_bench.optimization.lloyd import assign, lloyd
 
 
 class AlgorithmTests(unittest.TestCase):
+    @unittest.skipUnless(find_spec("numba") is not None, "Requires the intrusion extra")
+    def test_compressed_lloyd_matches_full_lloyd_with_duplicates(self):
+        from kmeans_bench.optimization.compressed_lloyd import CompressedLloyd
+
+        points = np.repeat(np.array([[0.0, 0.0], [2.0, 0.0], [3.0, 0.0], [8.0, 0.0], [10.0, 0.0]]),
+                           [31, 5, 13, 28, 4], axis=0)
+        starting_centers = points[[0, 0, -1]]
+        expected = lloyd(points, starting_centers, 20)
+        optimizer = CompressedLloyd(points)
+        actual = optimizer.fit(starting_centers, 20)
+        np.testing.assert_array_equal(actual.labels, expected.labels)
+        np.testing.assert_allclose(actual.centers, expected.centers)
+        np.testing.assert_allclose(actual.squared_distances, expected.squared_distances)
+        np.testing.assert_array_equal(optimizer.initial_distances(starting_centers), assign(points, starting_centers)[1])
+        self.assertEqual(actual.iterations, expected.iterations)
+        self.assertEqual(actual.converged, expected.converged)
+        self.assertLess(actual.distance_evaluations, expected.distance_evaluations)
+
     def test_methods_share_first_center_and_count_work(self):
         points = np.arange(30, dtype=float).reshape(15, 2)
         seeds = [seed_centers(points, 4, np.random.default_rng(5), method, local_trials=3)

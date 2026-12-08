@@ -7,7 +7,7 @@ import numpy as np
 from scipy.spatial.distance import cdist
 
 from kmeans_bench.datasets.norm25 import _microsoft_rand, load_norm25
-from kmeans_bench.datasets.real_world import load_cloud
+from kmeans_bench.datasets.real_world import load_cloud, load_spam
 from kmeans_bench.datasets.synthetic import make_mixture
 
 
@@ -36,7 +36,7 @@ class DatasetTests(unittest.TestCase):
         rows = b" ".join([b"1"] * 10) + b"\n"
         later = b" ".join([b"2"] * 10) + b"\n"
         raw = b"Header\n" + rows * 1024 + b"Another header\n" + later * 1024
-        with patch("kmeans_bench.datasets.real_world._cloud_bytes", return_value=raw):
+        with patch("kmeans_bench.datasets.real_world._verified_bytes", return_value=raw):
             cloud = load_cloud(Path("unused"))
         np.testing.assert_array_equal(cloud.points, np.ones((1024, 10)))
         self.assertIsNone(cloud.labels)
@@ -45,8 +45,20 @@ class DatasetTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             data_dir = Path(directory)
             (data_dir / "cloud.data").write_bytes(b"wrong input")
-            with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+            with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
                 load_cloud(data_dir)
+
+    def test_spam_feature_variant_excludes_only_the_target(self):
+        row = b",".join([b"2"] * 57 + [b"1"]) + b"\n"
+        with patch("kmeans_bench.datasets.real_world._verified_bytes", return_value=row * 4601):
+            historical = load_spam(Path("unused"), include_target=True)
+            features = load_spam(Path("unused"), include_target=False)
+        self.assertEqual(historical.points.shape, (4601, 58))
+        self.assertEqual(features.points.shape, (4601, 57))
+        np.testing.assert_array_equal(historical.points[:, :-1], features.points)
+        np.testing.assert_array_equal(historical.points[:, -1], np.ones(4601))
+        self.assertTrue(historical.metadata["target_column_included"])
+        self.assertFalse(features.metadata["target_column_included"])
 
     def test_diffuse_geometry_and_rare_pairing(self):
         clean = {"id": "clean", "dimension": 15, "contamination": "none"}
