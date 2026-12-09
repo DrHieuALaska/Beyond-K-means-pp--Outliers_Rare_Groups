@@ -2,8 +2,13 @@
   "name": "rare_clusters",
   "dataset": "mixture",
   "k": [5],
-  "methods": ["uniform", "kmeans_pp", "greedy_pp", "capped_pp", "oracle"],
+  "methods": ["uniform", "kmeans_pp", "greedy_pp", "capped_pp_1", "capped_pp_2", "capped_pp", "capped_pp_8", "oracle"],
   "cap_factor": 4,
+  "initializers": {
+    "capped_pp_1": {"class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer", "options": {"cap_factor": 1}},
+    "capped_pp_2": {"class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer", "options": {"cap_factor": 2}},
+    "capped_pp_8": {"class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer", "options": {"cap_factor": 8}}
+  },
   "trials": 10,
   "run_seed": 6417,
   "max_iter": 300,
@@ -15,6 +20,25 @@
     {"id": "rare_1pct_clean", "dimension": 2, "contamination": "none", "rare_fraction": 0.01},
     {"id": "rare_1pct_matched", "dimension": 2, "contamination": "matched", "rare_fraction": 0.01},
     {"id": "rare_5pct_clean", "dimension": 2, "contamination": "none", "rare_fraction": 0.05},
-    {"id": "rare_5pct_matched", "dimension": 2, "contamination": "matched", "rare_fraction": 0.05}
+    {"id": "rare_5pct_matched", "dimension": 2, "contamination": "matched", "rare_fraction": 0.05},
+    {"id": "rare_0p25pct_clean", "dimension": 2, "contamination": "none", "rare_fraction": 0.0025},
+    {"id": "rare_0p25pct_matched", "dimension": 2, "contamination": "matched", "rare_fraction": 0.0025},
+    {"id": "rare_2pct_clean", "dimension": 2, "contamination": "none", "rare_fraction": 0.02},
+    {"id": "rare_2pct_matched", "dimension": 2, "contamination": "matched", "rare_fraction": 0.02},
+    {"id": "rare_10pct_clean", "dimension": 2, "contamination": "none", "rare_fraction": 0.1},
+    {"id": "rare_10pct_matched", "dimension": 2, "contamination": "matched", "rare_fraction": 0.1},
+    {"id": "rare_1pct_clean_15d", "dimension": 15, "contamination": "none", "rare_fraction": 0.01},
+    {"id": "rare_1pct_matched_15d", "dimension": 15, "contamination": "matched", "rare_fraction": 0.01},
+    {"id": "rare_1pct_clean_30d", "dimension": 30, "contamination": "none", "rare_fraction": 0.01},
+    {"id": "rare_1pct_matched_30d", "dimension": 30, "contamination": "matched", "rare_fraction": 0.01},
+    {"id": "rare_1pct_2p5r_clean", "dimension": 2, "contamination": "none", "rare_fraction": 0.01, "rare_distance_rms": 2.5},
+    {"id": "rare_1pct_2p5r_matched", "dimension": 2, "contamination": "matched", "rare_fraction": 0.01, "rare_distance_rms": 2.5},
+    {"id": "rare_1pct_6r_clean", "dimension": 2, "contamination": "none", "rare_fraction": 0.01, "rare_distance_rms": 6},
+    {"id": "rare_1pct_6r_matched", "dimension": 2, "contamination": "matched", "rare_fraction": 0.01, "rare_distance_rms": 6},
+    {"id": "rare_1pct_contaminant_0p5pct", "dimension": 2, "contamination": "matched", "rare_fraction": 0.01, "fraction": 0.005},
+    {"id": "rare_1pct_contaminant_2pct", "dimension": 2, "contamination": "matched", "rare_fraction": 0.01, "fraction": 0.02},
+    {"id": "rare_1pct_contaminant_10pct", "dimension": 2, "contamination": "matched", "rare_fraction": 0.01, "fraction": 0.1},
+    {"id": "rare_1pct_contaminant_6r", "dimension": 2, "contamination": "matched", "rare_fraction": 0.01, "distance_rms": 6},
+    {"id": "rare_1pct_contaminant_10r", "dimension": 2, "contamination": "matched", "rare_fraction": 0.01, "distance_rms": 10}
   ]
 }

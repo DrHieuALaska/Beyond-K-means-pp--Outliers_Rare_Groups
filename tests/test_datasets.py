@@ -76,3 +76,23 @@ class DatasetTests(unittest.TestCase):
         np.testing.assert_array_equal(rare_clean.points, matched.points[:500])
         self.assertEqual(np.count_nonzero(matched.labels == 4), 5)
         self.assertEqual(np.count_nonzero(matched.labels == -1), 5)
+
+    def test_rare_and_contaminant_geometry_can_vary_independently(self):
+        scenario = {
+            "id": "rare", "dimension": 15, "contamination": "matched",
+            "rare_fraction": 0.05, "rare_distance_rms": 2.5, "fraction": 0.1,
+        }
+        baseline = make_mixture(scenario, 11, 500)
+        shifted = make_mixture({**scenario, "distance_rms": 10}, 11, 500)
+        self.assertEqual(np.count_nonzero(shifted.labels == 4), 25)
+        self.assertEqual(np.count_nonzero(shifted.labels == -1), 56)
+        np.testing.assert_array_equal(baseline.points[:500], shifted.points[:500])
+        np.testing.assert_array_equal(baseline.means, shifted.means)
+
+        radius = shifted.metadata["rms_radius"]
+        common_means = shifted.means[:4]
+        rare_mean = shifted.means[4]
+        self.assertAlmostEqual(cdist([rare_mean], common_means).min() / radius, 2.5)
+        # Replay uses the same noise draws, so the first outlier's shift is the mean's shift.
+        shifted_mean = -rare_mean + (shifted.points[500] - baseline.points[500])
+        self.assertAlmostEqual(cdist([shifted_mean], common_means).min() / radius, 10)

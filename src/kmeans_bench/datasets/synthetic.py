@@ -15,6 +15,11 @@ def _boundary_distance(directions, means, radius):
     return np.max(np.where(discriminant >= 0, exits, -np.inf), axis=1)
 
 
+def _component_height(distance_rms):
+    # The upper common means sit at (+/-2, 2) in RMS-radius units.
+    return 2 + sqrt((distance_rms - 2) * (distance_rms + 2))
+
+
 def make_mixture(scenario, seed, n_inliers):
     geometry_seed, inlier_seed, contamination_seed = np.random.SeedSequence(seed).spawn(3)
     geometry = np.random.default_rng(geometry_seed)
@@ -30,7 +35,9 @@ def make_mixture(scenario, seed, n_inliers):
         counts = np.full(5, n_inliers // 5)
         counts[: n_inliers % 5] += 1
     else:
-        layout = np.array([[-2, -2], [2, -2], [-2, 2], [2, 2], [0, 5]])
+        rare_distance = scenario.get("rare_distance_rms")
+        rare_height = 5 if rare_distance is None else _component_height(rare_distance)
+        layout = np.array([[-2, -2], [2, -2], [-2, 2], [2, 2], [0, rare_height]])
         rare_count = round(n_inliers * rare_fraction)
         common_count, remainder = divmod(n_inliers - rare_count, 4)
         counts = np.array([common_count + (i < remainder) for i in range(4)] + [rare_count])
@@ -39,13 +46,15 @@ def make_mixture(scenario, seed, n_inliers):
     inliers = means[labels] + inlier_rng.standard_normal((n_inliers, dimension))
 
     kind = scenario["contamination"]
+    fraction = scenario.get("fraction")
     n_outliers = 0
     if kind == "matched":
-        n_outliers = int(counts[-1])
-        contaminant_mean = radius * np.array([0, -5]) @ axes.T
+        n_outliers = int(counts[-1]) if fraction is None else round(n_inliers * fraction / (1 - fraction))
+        distance = scenario.get("distance_rms")
+        contaminant_height = rare_height if distance is None else _component_height(distance)
+        contaminant_mean = radius * np.array([0, -contaminant_height]) @ axes.T
         outliers = contaminant_mean + outlier_rng.standard_normal((n_outliers, dimension))
     elif kind != "none":
-        fraction = scenario.get("fraction", 0)
         n_outliers = 1 if kind == "single" else round(n_inliers * fraction / (1 - fraction))
         direction_count = n_outliers if kind == "diffuse" else 1
         directions = outlier_rng.standard_normal((direction_count, dimension))

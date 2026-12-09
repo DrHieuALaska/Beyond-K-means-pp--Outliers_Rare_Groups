@@ -21,8 +21,8 @@ The package also supports a compatible dependency resolution through `python -m 
 | Spam | `configs/reproduction/spam.json` | Archived 58-column representation, same trial grid |
 | Spam features only | `configs/reproduction/spam_features.json` | 57 features with the spam target removed, same trial seeds |
 | Intrusion | `configs/reproduction/intrusion.json` | All 494,019 rows and 35 columns of the authors' archived matrix, same trial grid |
-| Remote outliers | `configs/robustness/remote_outliers.json` | Clean, single, diffuse, and compact contamination in 2D, plus selected 15D cases |
-| Rare clusters | `configs/robustness/rare_clusters.json` | Genuine groups of 0.5%, 1%, and 5%, with clean and matched-contaminant cases |
+| Remote outliers | `configs/robustness/remote_outliers.json` | 26 cases across 2, 5, 15, and 30 dimensions, including clean controls and diffuse contamination alongside genuine rare groups |
+| Rare clusters | `configs/robustness/rare_clusters.json` | 25 cases varying dimension, rare-group size and separation, and contaminant size and distance |
 
 ```powershell
 .venv\Scripts\python -m kmeans_bench configs/reproduction/cloud.json
@@ -117,11 +117,11 @@ The two methods use fresh initialization seeds and share the optimizer selected 
 
 ### Robustness
 
-Each scenario uses 5,000 inliers from five spherical Gaussian components with unit coordinate variance. For each of eight dataset seeds, the four stochastic methods get ten starts with shared first seeds. The true-mean diagnostic runs once per generated dataset. Clean and contaminated pairs reuse their inlier points and labels. Method order is shuffled reproducibly within each trial.
+Each scenario uses 5,000 inliers from five spherical Gaussian components with unit coordinate variance. For each of eight dataset seeds, uniform, vanilla k-means++, greedy k-means++, and the four caps get ten starts with shared first seeds. Lloyd runs once per generated dataset from the true means as a diagnostic. Cases with the same inlier parameters and data seed reuse their inlier points and labels. Method order is shuffled reproducibly within each trial.
 
-- **Remote outliers.** Distances use the nearest generating mean and the inlier RMS radius `r = √d`. Single outliers are placed at the requested distance. Diffuse contaminants are distributed over directions at distances between the requested value and that value plus `0.1r`. Compact contamination adds small Gaussian jitter around a single location at the requested distance. The metadata records each condition's realized distances and outlier fraction.
-- **Rare clusters.** The contaminating component mirrors the genuine rare component across the four common centers. The pair has equal sample counts, equal covariance, and equal distance from the nearest common mean. The rare component's label defines the recovery target.
-- **Capped seeding.** The candidate weight is `min(D², cap_factor × median(positive D²))`, recomputed after each chosen center. Both configs fix `cap_factor` at 4. Greedy seeding draws `2 + floor(log(k))` candidates per step by default. The diagnostic starts Lloyd from the true inlier means and still fits all points. [Related work on capped seeding](https://arxiv.org/html/2309.02710)
+- **Remote outliers.** The inlier RMS radius is `r = √d`. For `single`, `diffuse`, and `compact`, `distance_rms` sets the distance to the nearest generating mean in units of `r`. A single outlier uses that distance. Diffuse outliers extend up to another `0.1r`. Compact outliers have Gaussian jitter around a location at the target distance. For diffuse and compact contamination, `fraction` specifies the outlier share of all rows. The metadata records the realized distances and fraction.
+- **Rare clusters.** `rare_fraction` specifies the rare group's share of inliers. `rare_distance_rms` sets its mean's distance to the nearest common mean, with a default of `√13r`. In a `matched` case, a Gaussian contaminant lies opposite the rare group and has the same covariance. It defaults to the rare group's count and separation. Optional `fraction` sets its share of all rows and optional `distance_rms` sets its own mean's distance to the nearest common mean in units of `r`. The exact fraction can vary slightly with integer counts.
+- **Capped seeding.** The candidate weight is `min(D², cap_factor × median(positive D²))`, recomputed after each chosen center. The sweep uses cap factors 1, 2, 4, and 8. The run files label cap 4 `capped_pp` and use `capped_pp_1`, `capped_pp_2`, and `capped_pp_8` for the other settings. Greedy seeding draws `2 + floor(log(k))` candidates per step by default. [Related work on capped seeding](https://arxiv.org/html/2309.02710)
 
 ### Result files
 
@@ -135,4 +135,4 @@ Each scenario uses 5,000 inliers from five spherical Gaussian components with un
 
 Inlier ARI compares the nearest-center partition with generating labels after removing injected rows from the evaluation. Inlier SSE uses those same rows and the centers fitted on all points. Rare-cluster F1 uses a one-to-one matching that maximizes the sum of per-component F1 scores. Undefined metrics are blank in the CSV. Original and capped seeding count distances needed to select the centers. Distance calculations solely for reporting the initial SSE fall outside the recorded algorithm time and counters.
 
-See [the recorded milestone results](results/milestone/README.md) for the comparison and robustness findings.
+See the [paper reproduction and initial robustness results](results/milestone/README.md) and the [expanded robustness cap sweep](results/robustness_cap_sweep/README.md).

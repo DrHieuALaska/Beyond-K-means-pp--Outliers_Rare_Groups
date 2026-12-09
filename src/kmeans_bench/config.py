@@ -78,14 +78,20 @@ def _validate_mixture(config):
         if "rare_fraction" in case or kind == "matched":
             allowed.add("rare_fraction")
             rare = case.get("rare_fraction")
-            _check(kind in ("none", "matched") and type(rare) in (float, int) and 0 < rare < 0.2
-                   and 1 <= round(n * rare) <= n - 4, f"{name}: invalid rare_fraction or contamination")
-        if kind in ("single", "diffuse", "compact"):
+            _check(type(rare) in (float, int) and 0 < rare < 0.2
+                   and 1 <= round(n * rare) <= n - 4, f"{name}: invalid rare_fraction")
+            if "rare_distance_rms" in case:
+                allowed.add("rare_distance_rms")
+                distance = case["rare_distance_rms"]
+                _check(type(distance) in (float, int) and isfinite(distance) and distance >= 2,
+                       f"{name}: rare_distance_rms must be at least 2")
+        if kind in ("single", "diffuse", "compact") or (kind == "matched" and "distance_rms" in case):
             allowed.add("distance_rms")
+            minimum = 2 if kind == "matched" else 3
             distance = case.get("distance_rms")
-            _check(type(distance) in (float, int) and isfinite(distance) and distance >= 3,
-                   f"{name}: distance_rms must be at least 3")
-        if kind in ("diffuse", "compact"):
+            _check(type(distance) in (float, int) and isfinite(distance) and distance >= minimum,
+                   f"{name}: distance_rms must be at least {minimum}")
+        if kind in ("diffuse", "compact") or (kind == "matched" and "fraction" in case):
             allowed.add("fraction")
             fraction = case.get("fraction")
             _check(type(fraction) in (float, int) and 0 < fraction < 0.5
