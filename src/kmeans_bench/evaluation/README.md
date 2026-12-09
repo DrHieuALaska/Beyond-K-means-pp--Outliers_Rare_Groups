@@ -18,12 +18,12 @@ Each config runs uniform seeding and original k-means++ at **`k = 10, 25, 50`**,
 
 ### Robustness
 
-These benchmarks fit **five centers** to data with **5,000 inliers** from five spherical Gaussian components. Each scenario uses **eight dataset seeds**. On each generated dataset, the runner performs **10 trials for each of seven stochastic methods** and one `oracle` fit. That gives **568 fits per scenario**. Injected contaminants participate in fitting, and their labels allow evaluation on the inliers alone. [Cap sweep results](../../../results/robustness_cap_sweep/README.md)
+These benchmarks fit **five centers** to data with **5,000 inliers** from five spherical Gaussian components. Each scenario uses **eight dataset seeds**. On each generated dataset, the runner performs **10 trials for each of nine stochastic methods** and one `oracle` fit. That gives **728 fits per scenario**. Injected contaminants participate in fitting, and their labels allow evaluation on the inliers alone. [Full milestone results](../../../results/milestone/README.md)
 
 | Config | Scenarios | Main question |
 | --- | --- | --- |
-| [Remote outliers](../../../configs/robustness/remote_outliers.json) | 2, 5, 15, and 30 dimensions, with clean controls, single outliers, and diffuse or compact contamination. Contaminated cases include target distances from 3 to 16 RMS radii and diffuse fractions from 0.5% to 10%. Three cases combine diffuse outliers and a genuine rare group. **26 scenarios, 14,768 fits.** | How often do methods seed outliers, and how well do they recover the inlier groups afterward? |
-| [Rare clusters](../../../configs/robustness/rare_clusters.json) | Rare fractions from 0.25% to 10%, with targeted variations of dimension, separation, contaminant distance, and contaminant share in 2, 15, and 30 dimensions. **25 scenarios, 14,200 fits.** | Does the initializer give a legitimate small cluster a center, and does that cluster survive Lloyd's updates? |
+| [Remote outliers](../../../configs/robustness/remote_outliers.json) | 2, 5, 15, and 30 dimensions, with clean controls, single outliers, and diffuse or compact contamination. Contaminated cases include target distances from 3 to 16 RMS radii and diffuse fractions from 0.5% to 10%. Three cases combine diffuse outliers and a genuine rare group. **26 scenarios, 18,928 fits.** | How often do methods seed outliers, and how well do they recover the inlier groups afterward? |
+| [Rare clusters](../../../configs/robustness/rare_clusters.json) | Rare fractions from 0.25% to 10%, with targeted variations of dimension, separation, contaminant distance, and contaminant share in 2, 15, and 30 dimensions. **25 scenarios, 18,200 fits.** | Does the initializer give a legitimate small cluster a center, and does that cluster survive Lloyd's updates? |
 
 The inlier RMS radius is `r = √d` for these unit-variance Gaussians. Remote distances are measured to the nearest generating mean. The contamination fraction is the number of injected points divided by the total number of rows after injection. The generator records the realized fraction and distances in `metadata.json`. [Synthetic data generator](../datasets/synthetic.py)
 
@@ -35,9 +35,10 @@ The inlier RMS radius is `r = √d` for these unit-variance Gaussians. Remote di
 | `kmeans_pp` | Starts from a uniform row. Each later center is sampled with probability proportional to its squared distance to the nearest selected center. |
 | `greedy_pp` | Draws several k-means++ candidates per step and keeps the one that gives the lowest initial SSE with the centers selected so far. The default is `2 + floor(ln(k))` candidates. |
 | `capped_pp_1`, `capped_pp_2`, `capped_pp`, `capped_pp_8` | Cap the squared-distance sampling weight at `cap_factor × median(positive squared distances)` with factors 1, 2, 4, and 8, respectively. |
+| `capped_greedy_pp_1`, `capped_greedy_pp_8` | Draw multiple candidates with the capped weights and keep the candidate that gives the lowest full-data SSE. The default candidate count is the same as for `greedy_pp`. |
 | `oracle` | Runs Lloyd once from the true inlier means, with all rows included in the fit. This diagnostic shows what happens when the fit starts at known good centers. |
 
-`data_seeds` generate distinct synthetic datasets. The configured `run_seed`, requested `k`, zero-based trial index, and dataset seed determine the derived seed stored in each raw row. Within a trial, the seven stochastic methods in these configs receive the same derived seed and choose the same first row. The runner shuffles method order using a separate derived random stream.
+`data_seeds` generate distinct synthetic datasets. The configured `run_seed`, requested `k`, zero-based trial index, and dataset seed determine the derived seed stored in each raw row. Within a trial, the nine stochastic methods in these configs receive the same derived seed and choose the same first row. The runner shuffles method order using a separate derived random stream.
 
 Methods in the same experiment share Lloyd's update rule. The fit stops when assignments stabilize or the run reaches the configured iteration limit. An empty cluster keeps its previous center. Intrusion uses [compressed Lloyd](../optimization/compressed_lloyd.py) to skip redundant work while preserving row weights. [Ordinary Lloyd](../optimization/lloyd.py)
 

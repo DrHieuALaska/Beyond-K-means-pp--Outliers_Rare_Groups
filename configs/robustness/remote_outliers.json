@@ -2,12 +2,14 @@
   "name": "remote_outliers",
   "dataset": "mixture",
   "k": [5],
-  "methods": ["uniform", "kmeans_pp", "greedy_pp", "capped_pp_1", "capped_pp_2", "capped_pp", "capped_pp_8", "oracle"],
+  "methods": ["uniform", "kmeans_pp", "greedy_pp", "capped_pp_1", "capped_pp_2", "capped_pp", "capped_pp_8", "capped_greedy_pp_1", "capped_greedy_pp_8", "oracle"],
   "cap_factor": 4,
   "initializers": {
     "capped_pp_1": {"class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer", "options": {"cap_factor": 1}},
     "capped_pp_2": {"class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer", "options": {"cap_factor": 2}},
-    "capped_pp_8": {"class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer", "options": {"cap_factor": 8}}
+    "capped_pp_8": {"class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer", "options": {"cap_factor": 8}},
+    "capped_greedy_pp_1": {"class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer", "options": {"cap_factor": 1}},
+    "capped_greedy_pp_8": {"class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer", "options": {"cap_factor": 8}}
   },
   "trials": 10,
   "run_seed": 6417,

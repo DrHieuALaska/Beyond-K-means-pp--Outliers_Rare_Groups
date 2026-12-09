@@ -1,8 +1,10 @@
 import unittest
 from importlib.util import find_spec
+from unittest.mock import Mock
 
 import numpy as np
 
+from kmeans_bench.initialization.capped_greedy_pp import CappedGreedyPlusPlusInitializer
 from kmeans_bench.initialization.sampling import seed_centers
 from kmeans_bench.optimization.lloyd import assign, lloyd
 
@@ -39,6 +41,29 @@ class AlgorithmTests(unittest.TestCase):
         for method in ("uniform", "kmeans_pp", "capped_pp", "greedy_pp"):
             seed = seed_centers(points, 4, np.random.default_rng(5), method)
             self.assertEqual(set(seed.indices), set(range(4)))
+
+    def test_capped_greedy_samples_capped_weights_and_scores_full_sse(self):
+        points = np.array([[0.0], [1.0], [2.0], [3.0], [40.0]])
+        rng = Mock(spec=np.random.Generator)
+        rng.integers.return_value = 0
+        rng.choice.return_value = np.array([1, 2, 4])
+        seed = CappedGreedyPlusPlusInitializer(cap_factor=1, local_trials=3).seed(points, 2, rng)
+
+        weights = np.array([0, 1, 4, 6.5, 6.5])
+        rng.choice.assert_called_once()
+        np.testing.assert_allclose(rng.choice.call_args.kwargs["p"], weights / weights.sum())
+        self.assertEqual(rng.choice.call_args.kwargs["size"], 3)
+        self.assertEqual(seed.indices, (0, 4))
+        self.assertEqual(seed.distance_evaluations, len(points) * 4)
+
+    def test_capped_greedy_matches_capped_with_one_candidate(self):
+        points = np.array([[0.0], [0.0], [2.0], [3.0], [40.0]])
+        for cap in (1, 8):
+            regular = seed_centers(points, 5, np.random.default_rng(5), "capped_pp", cap_factor=cap)
+            hybrid = CappedGreedyPlusPlusInitializer(cap, local_trials=1).seed(
+                points, 5, np.random.default_rng(5)
+            )
+            self.assertEqual(regular, hybrid)
 
     def test_lloyd_preserves_center_count_and_returns_nearest_assignments(self):
         points = np.array([[0.0], [1.0], [8.0], [9.0]])

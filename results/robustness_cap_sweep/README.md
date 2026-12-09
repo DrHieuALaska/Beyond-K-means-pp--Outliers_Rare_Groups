@@ -2,6 +2,8 @@
 
 The sweep compares uniform, vanilla k-means++, greedy k-means++, and cap factors **1, 2, 4, and 8** on **51 synthetic scenarios**. Each scenario uses 5,000 inliers from five Gaussian components with unit variance in each coordinate. The seven stochastic methods share the same first seed in each of 10 trials on each of eight dataset seeds. A diagnostic labeled **True means** starts Lloyd at the five generating means once per dataset. All fits use all rows, including injected contaminants.
 
+The [current milestone results](../milestone/README.md#robustness) repeat this grid with capped-greedy initializers at factors 1 and 8.
+
 | Suite | Scenarios | Fits | Files |
 | --- | ---: | ---: | --- |
 | Remote outliers | 26 | 14,768 | [Raw runs](remote_outliers/runs.csv) · [Summary](remote_outliers/summary.csv) · [Paired deltas](remote_outliers/paired_deltas.csv) · [Config](remote_outliers/config.json) · [Metadata](remote_outliers/metadata.json) |
@@ -23,9 +25,11 @@ Distances use the inlier RMS radius `r = √d`. Output method names for caps 1, 
 
 Bootstrap intervals resample the eight datasets after averaging trial differences within each dataset. The scenario grid and selected comparisons are exploratory.
 
-![Mean inlier ARI and rare-cluster F1 across selected distance, dimension, prevalence, and contamination sweeps](scenario_trends.png)
-
 ### Scenario figures
+
+These figures use the [37,128 milestone fits](../milestone/README.md#robustness), including cap-1 greedy and cap-8 greedy. The scenario tables below record the seven-method cap sweep used to choose the two caps.
+
+![Nine-initializer comparison of mean inlier ARI and rare F1 across selected distance, dimension, prevalence, and contamination sweeps](scenario_trends.png)
 
 | Figure | Comparisons |
 | --- | --- |
@@ -34,7 +38,7 @@ Bootstrap intervals resample the eight datasets after averaging trial difference
 | [Compact versus diffuse outliers](contamination_shape_comparison.png) | Paired changes in inlier ARI and outlier seed share at matched distances, shares, and dimensions |
 | [Rare clusters with contamination](rare_contaminant_trends.png) | Rare F1 and rare-group seeding as contaminant distance, rare prevalence, or dimension varies |
 
-The [robustness report](../../output/pdf/robustness_report.pdf) interprets these figures alongside the complete scenario tables.
+The [robustness report](../../output/pdf/robustness_report.pdf) includes these figures and the nine-method milestone tables.
 
 ## Remote outliers by scenario
 
@@ -111,4 +115,4 @@ Mean **rare-cluster F1** scores recovery of the genuine rare component among the
 
 ## Verification
 
-All 28,968 fits converged. The saved fits use the expected dataset and trial seeds, and paired stochastic runs share their first selected row. All 136 datasets from the [original robustness experiments](../milestone/README.md) match their saved hashes. Their 5,576 existing fits also match the new runs on every recorded field apart from timing.
+All 28,968 fits converged. The saved fits use the expected dataset and trial seeds, and paired stochastic runs share their first selected row. When this sweep was recorded, all 136 datasets used in the original 17 milestone scenarios matched their saved hashes. The 5,576 fits from those scenarios matched the sweep on every recorded field apart from timing.
