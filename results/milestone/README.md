@@ -14,6 +14,8 @@ The paper reproduction and Spam feature comparison account for **600 fits**. The
 
 ## Paper reproduction
 
+[Reproduction report (PDF)](../../output/pdf/kmeans_pp_reproduction_report.pdf) compares mean SSE, best-of-20 SSE, and runtime across Cloud, Norm25, Intrusion, and Spam.
+
 Cloud and Norm25 form the core reproduction. Each method gets 20 runs per dataset and value of `k`, matching Tables 1 and 2. Cloud uses the unscaled first block of the UCI source and matches the authors' archived matrix entry for entry. Norm25 uses the archived 25-center generator with 400 points per center and the documented default Microsoft C runtime seed of 1. The authors distributed the generator in a C++ test ZIP. The code calls `rand()` without an explicit `srand()` call. The Python experiments use `run_seed = 2007` to derive separate trial seeds and pair the first center between methods. [Paper, Section 6 and reference 3](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf) · [Authors' test archive](https://web.archive.org/web/20120403105204id_/http://www.stanford.edu/~darthur/kMeansppTest.zip) · [Microsoft C runtime](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/srand?view=msvc-170)
 
 Each SSE column shows the archived mean per point, the Python mean per point, and the relative change, calculated as `100 × (Python / archive − 1)`. The final column compares each study's reduction from uniform to k-means++ as a percentage-point gap. Using the archived trial summaries for absolute means preserves more precision than reconstructing them from the paper's rounded improvements.
