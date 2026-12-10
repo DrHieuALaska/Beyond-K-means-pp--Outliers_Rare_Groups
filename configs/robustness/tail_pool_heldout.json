@@ -1,0 +1,128 @@
+{
+  "name": "tail_pool_heldout",
+  "dataset": "mixture",
+  "k": [
+    5
+  ],
+  "methods": [
+    "kmeans_pp",
+    "capped_greedy_pp_1",
+    "capped_greedy_pp_8",
+    "capped_pp_8",
+    "oracle"
+  ],
+  "initializers": {
+    "capped_greedy_pp_1": {
+      "class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer",
+      "options": {
+        "cap_factor": 1
+      }
+    },
+    "capped_greedy_pp_8": {
+      "class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer",
+      "options": {
+        "cap_factor": 8
+      }
+    },
+    "capped_pp_8": {
+      "class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer",
+      "options": {
+        "cap_factor": 8
+      }
+    }
+  },
+  "trials": 10,
+  "run_seed": 6417,
+  "max_iter": 300,
+  "n_inliers": 5000,
+  "data_seeds": [
+    8701,
+    8702,
+    8703,
+    8704,
+    8705,
+    8706,
+    8707,
+    8708
+  ],
+  "pool_pilot": {
+    "pool_sizes": [
+      15
+    ],
+    "cutoff_multipliers": [
+      4
+    ],
+    "coherent_cutoff_multipliers": [
+      16
+    ],
+    "selection_cutoff_multiplier": 4,
+    "observe_coherent_groups": false,
+    "tail_proposals": [
+      1
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "clean_2d",
+      "dimension": 2,
+      "contamination": "none"
+    },
+    {
+      "id": "clean_30d",
+      "dimension": 30,
+      "contamination": "none"
+    },
+    {
+      "id": "single_10r_2d",
+      "dimension": 2,
+      "contamination": "single",
+      "distance_rms": 10
+    },
+    {
+      "id": "diffuse_5pct_16r_2d",
+      "dimension": 2,
+      "contamination": "diffuse",
+      "fraction": 0.05,
+      "distance_rms": 16
+    },
+    {
+      "id": "diffuse_5pct_10r_15d",
+      "dimension": 15,
+      "contamination": "diffuse",
+      "fraction": 0.05,
+      "distance_rms": 10
+    },
+    {
+      "id": "rare_1pct_6r_clean",
+      "dimension": 2,
+      "contamination": "none",
+      "rare_fraction": 0.01,
+      "rare_distance_rms": 6
+    },
+    {
+      "id": "diffuse_1pct_10r_rare_1pct_2d",
+      "dimension": 2,
+      "contamination": "diffuse",
+      "fraction": 0.01,
+      "distance_rms": 10,
+      "rare_fraction": 0.01
+    },
+    {
+      "id": "rare_5pct_small_compact_1pct",
+      "dimension": 2,
+      "contamination": "compact",
+      "fraction": 0.01,
+      "distance_rms": 6,
+      "rare_fraction": 0.05,
+      "rare_distance_rms": 6
+    },
+    {
+      "id": "rare_5pct_smaller_matched_1pct",
+      "dimension": 2,
+      "contamination": "matched",
+      "fraction": 0.01,
+      "rare_fraction": 0.05,
+      "rare_distance_rms": 6
+    }
+  ]
+}

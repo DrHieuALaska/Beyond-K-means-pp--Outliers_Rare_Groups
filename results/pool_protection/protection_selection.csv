@@ -1,0 +1,4 @@
+method,baseline,mean_rare_f1_change,clean_ari_change,diffuse_ari_change,compact_outlier_start_change,guardrail_shortfall,selected
+pool_15_sse_protect,pool_15_sse,0.0,0.0,0.0,0.0,0.02,False
+pool_15_cap_0.5_protect,pool_15_cap_0.5,0.015823360141541953,0.023332049126990606,0.0,0.0,0.004176639858458047,True
+pool_15_cap_4_protect,pool_15_cap_4,0.008167989417989407,0.0,0.0,0.05,0.011832010582010593,False

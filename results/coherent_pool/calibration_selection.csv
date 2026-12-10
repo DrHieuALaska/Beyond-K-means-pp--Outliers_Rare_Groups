@@ -1,0 +1,4 @@
+method,coherent_cap,outside_tolerance,total_excess_shortfall,target_mean_f1,selected
+pool_15_cap_4_coherent_16,16,2,0.10472472444184705,0.394112867919445,True
+pool_15_cap_4_coherent_32,32,3,0.1247247244418471,0.394112867919445,False
+pool_15_cap_4_coherent_64,64,4,0.14472472444184714,0.394112867919445,False

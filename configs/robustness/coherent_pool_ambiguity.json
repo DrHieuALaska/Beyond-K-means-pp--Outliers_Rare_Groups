@@ -1,0 +1,102 @@
+{
+  "name": "coherent_pool_ambiguity",
+  "dataset": "mixture",
+  "k": [
+    5
+  ],
+  "methods": [
+    "kmeans_pp",
+    "capped_greedy_pp_1",
+    "capped_greedy_pp_8",
+    "capped_pp_8",
+    "oracle"
+  ],
+  "initializers": {
+    "capped_greedy_pp_1": {
+      "class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer",
+      "options": {
+        "cap_factor": 1
+      }
+    },
+    "capped_greedy_pp_8": {
+      "class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer",
+      "options": {
+        "cap_factor": 8
+      }
+    },
+    "capped_pp_8": {
+      "class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer",
+      "options": {
+        "cap_factor": 8
+      }
+    }
+  },
+  "trials": 10,
+  "run_seed": 6417,
+  "max_iter": 300,
+  "n_inliers": 5000,
+  "data_seeds": [
+    8501,
+    8502,
+    8503,
+    8504,
+    8505,
+    8506,
+    8507,
+    8508
+  ],
+  "pool_pilot": {
+    "pool_sizes": [
+      15
+    ],
+    "cutoff_multipliers": [
+      4
+    ],
+    "coherent_cutoff_multipliers": [
+      16
+    ],
+    "selection_cutoff_multiplier": 4,
+    "observe_coherent_groups": true,
+    "pruning_methods": [
+      "pool_15_sse",
+      "pool_15_cap_4",
+      "pool_15_cap_4_coherent_16"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "compact_5pct_10r_2d",
+      "dimension": 2,
+      "contamination": "compact",
+      "fraction": 0.05,
+      "distance_rms": 10
+    },
+    {
+      "id": "compact_10pct_10r_2d",
+      "dimension": 2,
+      "contamination": "compact",
+      "fraction": 0.1,
+      "distance_rms": 10
+    },
+    {
+      "id": "rare_5pct_matched",
+      "dimension": 2,
+      "contamination": "matched",
+      "rare_fraction": 0.05
+    },
+    {
+      "id": "rare_1pct_6r_matched",
+      "dimension": 2,
+      "contamination": "matched",
+      "rare_fraction": 0.01,
+      "rare_distance_rms": 6
+    },
+    {
+      "id": "rare_1pct_contaminant_10pct",
+      "dimension": 2,
+      "contamination": "matched",
+      "rare_fraction": 0.01,
+      "fraction": 0.1
+    }
+  ]
+}

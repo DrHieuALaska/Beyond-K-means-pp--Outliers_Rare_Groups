@@ -1,0 +1,14 @@
+{
+  "locked_utc": "2026-12-09T18:34:14.340166+00:00",
+  "sha256": {
+    "results/transfer_validation/protocol.md": "cc3f6ecd979715e0d219e21d14c935f070adcdafcfdc701a345465c2b2843984",
+    "configs/robustness/pool_pick_heldout.json": "5b3b97400cca10e37148561ec7cd9a145b6110f31550522c2ce1635f3e52de37",
+    "configs/robustness/transfer_elongated.json": "46afd66ce043be317257d57c7805e2fa10fa70d3fb681f6c1d4101301418687d",
+    "configs/robustness/transfer_spambase.json": "e98e15ac3b621f994faa9b97204d4d7ced456f9c7a0dc40703c4fd1bd3d365ae",
+    "src/kmeans_bench/initialization/pick.py": "8f78dedbb308b978a709ce6a0d5ba9f16233f3ebf79210421254afa26184315d",
+    "src/kmeans_bench/initialization/pool.py": "1806eaf660b749a2bc90eafa223b227b60a226daac2a56d017ebc8b8ee59149e",
+    "src/kmeans_bench/datasets/transfer.py": "be59ef2953ebba3cf1b85a9bf3f40cd850a0d4be60ec135a56e8fd307d16a79d",
+    "src/kmeans_bench/evaluation/metrics.py": "ecbb547dad353641c9dae6f86ff4dd5d33f17491cf10faf61cb7bf375767e69c",
+    "src/kmeans_bench/evaluation/pool_pilot.py": "07fefb5057f78e0271506dd8ed8a7eeaa82cd8b91c552dc915f071ecddd6ffc9"
+  }
+}

@@ -23,6 +23,13 @@ The package also supports a compatible dependency resolution through `python -m 
 | Intrusion | `configs/reproduction/intrusion.json` | All 494,019 rows and 35 columns of the authors' archived matrix, same trial grid |
 | Remote outliers | `configs/robustness/remote_outliers.json` | 26 cases across 2, 5, 15, and 30 dimensions, including clean controls and diffuse contamination alongside genuine rare groups |
 | Rare clusters | `configs/robustness/rare_clusters.json` | 25 cases varying dimension, rare-group size and separation, and contaminant size and distance |
+| Pool-pruning pilot | `configs/robustness/pool_pilot.json` | Ten held-out cases comparing SSE and capped pruning on identical pools, with ordinary and trimmed Lloyd |
+| Coherent-cell pruning | `configs/robustness/coherent_pool_heldout.json` | Nine recovery cases comparing coherence-dependent and constant caps against direct seeders |
+| Ambiguity alerts | `configs/robustness/coherent_pool_ambiguity.json` | Five compact or mirrored cases used to evaluate the alert |
+| Local-support pool proposals | `configs/robustness/tail_pool_heldout.json` | Same-size pools with a replacement draw that favors distant rows with nearby neighbors |
+| Pick selector | `configs/robustness/pool_pick_heldout.json` | Label-free selection between the SSE and capped prunings of one enriched pool |
+| Frozen transfer validation | `configs/robustness/transfer_elongated.json`, `configs/robustness/transfer_spambase.json` | Fixed Pick rule on elongated Student-t mixtures and real Spambase features with injected contaminants |
+| Multiple rare groups | `configs/robustness/multi_rare_replacements.json` | Zero, one, and two replacement draws for cases with zero, one, or two genuine rare groups |
 
 ```powershell
 .venv\Scripts\python -m kmeans_bench configs/reproduction/cloud.json
@@ -31,6 +38,7 @@ The package also supports a compatible dependency resolution through `python -m 
 .venv\Scripts\python -m kmeans_bench configs/reproduction/spam_features.json
 .venv\Scripts\python -m kmeans_bench configs/robustness/remote_outliers.json
 .venv\Scripts\python -m kmeans_bench configs/robustness/rare_clusters.json
+.venv\Scripts\python -m kmeans_bench configs/robustness/pool_pilot.json
 ```
 
 Use `--output <new-directory>` to choose a destination. By default, the runner creates `results/<name>/<UTC-run-id>/`. The first Cloud run downloads the [original UCI data file](https://archive.ics.uci.edu/ml/machine-learning-databases/undocumented/taylor/cloud.data) into `data/cache/cloud.data` and checks the raw file against a pinned SHA-256. For an offline run, place the same file in that directory or use `--data-dir` to point to an existing copy. Norm25 is generated locally.
@@ -137,3 +145,17 @@ Each scenario uses 5,000 inliers from five spherical Gaussian components with un
 Inlier ARI compares the nearest-center partition with generating labels after removing injected rows from the evaluation. Inlier SSE uses those same rows and the centers fitted on all points. Rare-cluster F1 uses a one-to-one matching that maximizes the sum of per-component F1 scores. Undefined metrics are blank in the CSV. Original and capped seeding count distances needed to select the centers. Distance calculations solely for reporting the initial SSE fall outside the recorded algorithm time and counters.
 
 See the [milestone results, including the capped-greedy comparison](results/milestone/README.md) and the [cap sweep used to select the two hybrid settings](results/robustness_cap_sweep/README.md).
+
+The pool-pruning pilot starts from 10 or 15 candidate rows drawn by cycling through uniform sampling and caps 1, 2, and 8. Backward elimination reduces each pool to five centers under either full-data SSE or capped SSE. The runner then compares ordinary and 5% trimmed Lloyd from identical starting centers. [Pilot protocol and results](results/pool_pilot/README.md)
+
+The protection ablation varies the pruning cap and a finite removal penalty on identical 15-candidate pools, calibrates the trim fraction, and confirms the settings on fresh datasets. [Protection and trimming results](results/pool_protection/README.md)
+
+The coherent-cell pilot tests a higher pruning cap for rows represented by a compact pool cell. It measures rare recovery on fresh datasets and evaluates the ambiguity alert separately on compact and mirrored cases. [Protocol, findings, and raw runs](results/coherent_pool/README.md)
+
+The local-support pilot compares candidate coverage, retained seeds, and final rare F1 across three pruning objectives. A separate run checks how the replacement draw affects the existing alert. [Local-support protocol and results](results/tail_pool/README.md)
+
+Pick compares the two candidate starts using support around the centers where they differ. The benchmark records the chosen branch alongside both controls and charges Pick for evaluating both starts before Lloyd. [Selector protocol and results](results/pool_pick/README.md)
+
+The transfer validation fixes the Pick rule before changing the generator and data source. It evaluates ground-truth recovery on elongated mixtures and clean-reference stability on standardized Spambase features. [Frozen protocol and results](results/transfer_validation/README.md)
+
+The multiple-rare-group experiment measures whether the number of known rare groups gives a useful replacement-draw budget. It follows the same groups through pool construction, both pruning objectives, and ordinary Lloyd. [Multiple rare groups results](results/multi_rare/README.md)

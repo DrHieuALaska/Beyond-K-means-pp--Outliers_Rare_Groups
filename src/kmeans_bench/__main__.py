@@ -9,8 +9,9 @@ from tempfile import TemporaryDirectory
 
 from threadpoolctl import threadpool_info, threadpool_limits
 
-from .config import load_config
+from .config import SCENARIO_DATASETS, load_config
 from .evaluation.benchmark import benchmark
+from .evaluation.pool_pilot import benchmark_pool, pool_deltas
 from .evaluation.results import compare_to_paper, load_paper_reference, paired_deltas, summarize, write_csv
 
 
@@ -43,17 +44,22 @@ def run(config_path, data_dir, output=None, progress=print):
 
     with threadpool_limits(limits=1):
         environment = _environment()
-        rows, datasets = benchmark(config, data_dir, progress)
+        runner = benchmark_pool if "pool_pilot" in config else benchmark
+        rows, datasets = runner(config, data_dir, progress)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=f".{output.name}.staging-", dir=output.parent) as temporary_dir:
         staging = Path(temporary_dir)
         write_csv(staging / "runs.csv", rows)
         write_csv(staging / "summary.csv", summarize(rows))
-        if config["dataset"] == "mixture":
+        if config["dataset"] in SCENARIO_DATASETS:
             deltas = paired_deltas(rows)
             if deltas:
                 write_csv(staging / "paired_deltas.csv", deltas)
+        if "pool_pilot" in config:
+            deltas = pool_deltas(config, rows)
+            if deltas:
+                write_csv(staging / "pool_deltas.csv", deltas)
         if reference is not None:
             write_csv(staging / "paper_comparison.csv", compare_to_paper(rows, reference))
             _write_json(staging / "paper_reference.json", {config["dataset"]: reference})

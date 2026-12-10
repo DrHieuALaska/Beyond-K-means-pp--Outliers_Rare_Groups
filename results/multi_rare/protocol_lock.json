@@ -1,0 +1,11 @@
+{
+  "locked_utc": "2026-12-10T05:06:39.842145+00:00",
+  "sha256": {
+    "configs/robustness/multi_rare_replacements.json": "7ae25dab2cab53acdc275c3b8e1bb4c308714ea29fa44a69d9dca965d67d52df",
+    "results/multi_rare/protocol.md": "4ce747764b46396b90c9c2e2f71da2062e5cd1f13fa688744417f5e40b080944",
+    "src/kmeans_bench/initialization/pool.py": "1806eaf660b749a2bc90eafa223b227b60a226daac2a56d017ebc8b8ee59149e",
+    "src/kmeans_bench/datasets/multi_rare.py": "544128183c203978db4e34160606c93fae26c1d63e04d3156f93aa1f72553773",
+    "src/kmeans_bench/evaluation/metrics.py": "356d2da1df13bcf0cb6c55e4d363b71850f77396e14e15e47ac0714a84e0c752",
+    "src/kmeans_bench/evaluation/pool_pilot.py": "15f857f7c52eac7b2b0a155e81e98f59d7ead08812667dd2d4ecedf348691a41"
+  }
+}

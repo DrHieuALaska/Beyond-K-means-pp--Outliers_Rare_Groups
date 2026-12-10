@@ -1,0 +1,93 @@
+{
+  "name": "transfer_elongated",
+  "dataset": "transfer_mixture",
+  "k": [
+    5
+  ],
+  "methods": [
+    "kmeans_pp",
+    "capped_greedy_pp_1",
+    "capped_greedy_pp_8",
+    "capped_pp_8",
+    "oracle"
+  ],
+  "initializers": {
+    "capped_greedy_pp_1": {
+      "class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer",
+      "options": {
+        "cap_factor": 1
+      }
+    },
+    "capped_greedy_pp_8": {
+      "class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer",
+      "options": {
+        "cap_factor": 8
+      }
+    },
+    "capped_pp_8": {
+      "class": "kmeans_bench.initialization.capped_pp:CappedPlusPlusInitializer",
+      "options": {
+        "cap_factor": 8
+      }
+    }
+  },
+  "trials": 9,
+  "run_seed": 6417,
+  "max_iter": 300,
+  "n_inliers": 5000,
+  "data_seeds": [
+    9201,
+    9202,
+    9203,
+    9204,
+    9205,
+    9206
+  ],
+  "pool_pilot": {
+    "pool_sizes": [
+      15
+    ],
+    "cutoff_multipliers": [
+      4
+    ],
+    "selection_cutoff_multiplier": 4,
+    "observe_coherent_groups": false,
+    "tail_proposals": [
+      1
+    ],
+    "pruning_methods": [
+      "pool_15_tail_1_sse",
+      "pool_15_tail_1_cap_4"
+    ],
+    "pick_rules": [
+      {
+        "name": "pool_pick_s400_m002",
+        "separation": 4.0,
+        "min_core_fraction": 0.002
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "elongated_rare_2pct_clean",
+      "dimension": 4,
+      "contamination": "none",
+      "rare_fraction": 0.02
+    },
+    {
+      "id": "elongated_rare_2pct_plumes_2pct",
+      "dimension": 4,
+      "contamination": "diffuse",
+      "rare_fraction": 0.02,
+      "fraction": 0.02,
+      "distance_rms": 7
+    },
+    {
+      "id": "elongated_plumes_5pct",
+      "dimension": 4,
+      "contamination": "diffuse",
+      "fraction": 0.05,
+      "distance_rms": 7
+    }
+  ]
+}

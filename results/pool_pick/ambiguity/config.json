@@ -1,0 +1,95 @@
+{
+  "name": "pool_pick_ambiguity",
+  "dataset": "mixture",
+  "k": [
+    5
+  ],
+  "methods": [
+    "oracle"
+  ],
+  "initializers": {},
+  "trials": 10,
+  "run_seed": 6417,
+  "max_iter": 300,
+  "n_inliers": 5000,
+  "data_seeds": [
+    9101,
+    9102,
+    9103,
+    9104,
+    9105,
+    9106,
+    9107,
+    9108
+  ],
+  "pool_pilot": {
+    "pool_sizes": [
+      15
+    ],
+    "cutoff_multipliers": [
+      4
+    ],
+    "selection_cutoff_multiplier": 4,
+    "observe_coherent_groups": true,
+    "tail_proposals": [
+      1
+    ],
+    "pruning_methods": [
+      "pool_15_tail_1_sse",
+      "pool_15_tail_1_cap_4"
+    ],
+    "pick_rules": [
+      {
+        "name": "pool_pick_s400_m002",
+        "separation": 4.0,
+        "min_core_fraction": 0.002
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "compact_5pct_10r_2d",
+      "dimension": 2,
+      "contamination": "compact",
+      "fraction": 0.05,
+      "distance_rms": 10
+    },
+    {
+      "id": "compact_10pct_10r_2d",
+      "dimension": 2,
+      "contamination": "compact",
+      "fraction": 0.1,
+      "distance_rms": 10
+    },
+    {
+      "id": "rare_5pct_matched",
+      "dimension": 2,
+      "contamination": "matched",
+      "rare_fraction": 0.05
+    },
+    {
+      "id": "rare_1pct_6r_matched",
+      "dimension": 2,
+      "contamination": "matched",
+      "rare_fraction": 0.01,
+      "rare_distance_rms": 6
+    },
+    {
+      "id": "rare_1pct_contaminant_10pct",
+      "dimension": 2,
+      "contamination": "matched",
+      "rare_fraction": 0.01,
+      "fraction": 0.1
+    },
+    {
+      "id": "clean_2d",
+      "dimension": 2,
+      "contamination": "none"
+    },
+    {
+      "id": "clean_30d",
+      "dimension": 30,
+      "contamination": "none"
+    }
+  ]
+}

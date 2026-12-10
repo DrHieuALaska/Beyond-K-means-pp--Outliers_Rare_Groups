@@ -1,0 +1,6 @@
+scenario_id,metric,threshold,trials,large_losses
+elongated_rare_2pct_clean,inlier_ari,0.1,54,13
+elongated_rare_2pct_clean,rare_f1,0.2,54,12
+elongated_rare_2pct_plumes_2pct,inlier_ari,0.1,54,1
+elongated_rare_2pct_plumes_2pct,rare_f1,0.2,54,13
+elongated_plumes_5pct,inlier_ari,0.1,54,0

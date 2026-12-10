@@ -11,6 +11,13 @@ class Dataset:
     means: np.ndarray | None = None
     rare_label: int | None = None
     metadata: dict = field(default_factory=dict)
+    rare_labels: tuple[int, ...] = ()
+
+    @property
+    def rare_targets(self):
+        if self.rare_labels:
+            return self.rare_labels
+        return () if self.rare_label is None else (self.rare_label,)
 
     def manifest(self):
         arrays = {"points": self.points, "labels": self.labels, "means": self.means}

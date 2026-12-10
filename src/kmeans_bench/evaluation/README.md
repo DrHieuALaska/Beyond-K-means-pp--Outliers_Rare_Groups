@@ -88,6 +88,20 @@ Data loading, warm-up, evaluation-only distance calculations, and writing output
 
 ## Reading the output files
 
+The [pool-pruning pilot](../../../results/pool_pilot/README.md) adds `pool_indices`, `rare_in_pool`, `rare_retention`, and ambiguity flags to raw runs. `seed_indices` and `rare_seeded` refer to the retained starting centers after pruning. The summed distance evaluations and runtime with cutoff setup amortized across all starts appear in `distance_evaluations_amortized` and `time_ns_amortized`. The pilot also writes `pool_deltas.csv` for direct paired comparisons that share a pool or a starting center set.
+
+The [protection ablation](../../../results/pool_protection/README.md) records `protection_strength`, whether any seed is an outlier (`outlier_seeded`), and the trim fraction for each fit. `start_method` identifies fits sharing the exact starting centers. When configured, `selection_cutoff_multiplier` gives every method the same capped-SSE scoring cutoff on a dataset, including methods that use a different pruning cutoff.
+
+The coherent-cell pilot records the higher squared-loss cap in `coherent_pruning_cutoff`. With `observe_coherent_groups` enabled, `coherent_group_count` counts coherent groups in the full pool, `group_alert` indicates plausible competition for the final center, and `competing_candidates` lists zero-based representative rows. `group_alert_has_outlier` and `group_alert_has_rare` use generator labels to check the representatives. Pool arms with the same candidate rows share these observations. [Coherent-cell protocol and alert audit](../../../results/coherent_pool/README.md)
+
+`tail_proposals` counts final pool draws made using local neighbor support. `tail_has_rare` and `tail_has_outlier` check those replacement rows using generator labels. `rare_in_pool` and `pool_has_outlier` cover the full pool. `proposal_distance_evaluations` counts the pairwise distances between tail candidates and is included in `seed_distance_evaluations`. [Local-support protocol](../../../results/tail_pool/README.md)
+
+Pick rows include `pick_branch`, `pick_source`, and `pick_reason`. `picked_sse` is 1 for the SSE branch and 0 for the constant-cap branch. `pick_time_ns` measures the local support calculation and rule evaluation. Pick's total time includes both prunings, one pool, and one Lloyd fit. Its fit metrics match the selected control on the same trial. [Pick protocol](../../../results/pool_pick/README.md)
+
+For Spambase transfer validation, `clean_reference_ari` compares the fit's partition of the original rows against a fixed clean Lloyd fit. `mean_clean_reference_center_shift` matches centers by minimum total Euclidean distance and averages those distances. `inlier_sse_per_point` measures the fit on the original feature rows. Outlier metrics use the known injected-row labels. [Transfer protocol](../../../results/transfer_validation/protocol.md)
+
+For the multiple-rare-group experiment, `rare_labels` identifies the ordered genuine groups and `rare_f1_by_group` gives their individual post-Lloyd F1 scores. `rare_f1` is their mean and `rare_f1_min` is the lowest. `all_rare_in_pool` and `all_rare_seeded` check coverage before and after pruning. `rare_added_after_shared_prefix` counts groups introduced after the 13 identical mixed draws. `rare_added_by_replacements` counts only groups absent before the local-support draws. [Multiple rare groups protocol](../../../results/multi_rare/protocol.md)
+
 | File | Contents |
 | --- | --- |
 | `runs.csv` | One row per fit. The run identifiers include the scenario, dataset seed, `k`, 1-based trial number, method, and derived run seed. The row also records dataset size, dimensionality, and the number of injected outliers. `seed_indices` stores zero-based input row indices in selection order. |

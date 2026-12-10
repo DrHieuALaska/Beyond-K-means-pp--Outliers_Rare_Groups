@@ -4,8 +4,10 @@ from importlib.metadata import version
 import numpy as np
 
 from ..datasets.norm25 import load_norm25
+from ..datasets.multi_rare import make_multi_rare
 from ..datasets.real_world import load_cloud, load_intrusion, load_spam
 from ..datasets.synthetic import make_mixture
+from ..datasets.transfer import inject_spam_artifacts, make_spam_reference, make_transfer_mixture
 from ..initialization.kmeans_pp import KMeansPlusPlusInitializer
 from ..initialization.sampling import build_initializers
 from ..optimization.lloyd import assign, lloyd
@@ -13,10 +15,17 @@ from .metrics import evaluate
 
 
 def _datasets(config, data_dir):
-    if config["dataset"] == "mixture":
+    generators = {"mixture": make_mixture, "transfer_mixture": make_transfer_mixture, "multi_rare": make_multi_rare}
+    if config["dataset"] in generators:
+        factory = generators[config["dataset"]]
         for case in config["scenarios"]:
             for seed in config["data_seeds"]:
-                yield case["id"], seed, make_mixture(case, seed, config["n_inliers"])
+                yield case["id"], seed, factory(case, seed, config["n_inliers"])
+    elif config["dataset"] == "spam_injection":
+        reference = make_spam_reference(data_dir, config["k"][0])
+        for case in config["scenarios"]:
+            for seed in config["data_seeds"]:
+                yield case["id"], seed, inject_spam_artifacts(reference, case, seed)
     elif config["dataset"] == "norm25":
         yield "paper", 1, load_norm25()
     elif config["dataset"] == "spam":
