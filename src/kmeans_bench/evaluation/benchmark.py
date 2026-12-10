@@ -7,6 +7,7 @@ from ..datasets.norm25 import load_norm25
 from ..datasets.real_world import load_cloud, load_intrusion, load_spam
 from ..datasets.synthetic import make_mixture
 from ..initialization.kmeans_pp import KMeansPlusPlusInitializer
+from ..initialization.pool import PoolSeeding
 from ..initialization.sampling import build_initializers
 from ..optimization.lloyd import assign, lloyd
 from .metrics import evaluate
@@ -29,19 +30,37 @@ def _datasets(config, data_dir):
         yield "paper", None, load_cloud(data_dir)
 
 
-def _run(config, dataset, k, initializer, run_seed, compressed):
+def _pool_diagnostics(dataset, seeded):
+    metrics = {"pool_indices": seeded.pool_indices, "replacement_draws": seeded.replacement_draws,
+               "pruning_cutoff": seeded.pruning_cutoff}
+    if dataset.labels is not None:
+        labels = dataset.labels[list(seeded.pool_indices)]
+        metrics["pool_has_outlier"] = int(np.any(labels < 0))
+        if dataset.rare_targets:
+            targets = set(dataset.rare_targets)
+            covered = targets.intersection(labels)
+            prefix = labels[:len(labels) - seeded.replacement_draws]
+            metrics.update(rare_pool_labels=tuple(sorted(map(int, covered))), rare_pool_count=len(covered),
+                           all_rare_in_pool=int(len(covered) == len(targets)),
+                           rare_added_by_replacements=len(covered.difference(prefix)))
+    return metrics
+
+
+def _run(config, dataset, k, prepared, setup_ns, run_seed, compressed):
     points = dataset.points
     indices = None
-    seed_evaluations = 0
+    seed_evaluations = setup_evaluations = seed_time = 0
+    seeded = None
     start = perf_counter_ns()
-    if initializer is None:
+    if prepared is None:
         centers = dataset.means
     else:
-        selected = initializer.seed(points, k, np.random.default_rng(run_seed))
-        indices = selected.indices
-        seed_evaluations = selected.distance_evaluations
+        seeded = prepared.seed(np.random.default_rng(run_seed))
+        indices = seeded.indices
+        seed_evaluations = seeded.distance_evaluations
+        setup_evaluations = prepared.distance_evaluations
         centers = points[list(indices)]
-    seed_time = perf_counter_ns() - start
+        seed_time = perf_counter_ns() - start
     start = perf_counter_ns()
     if compressed is None:
         fit = lloyd(points, centers, config["max_iter"])
@@ -49,14 +68,22 @@ def _run(config, dataset, k, initializer, run_seed, compressed):
         fit = compressed.fit(centers, config["max_iter"])
     lloyd_time = perf_counter_ns() - start
     initial_distances = assign(points, centers)[1] if compressed is None else compressed.initial_distances(centers)
-    return {
-        "seed_indices": indices, "seed_time_ns": seed_time if indices is not None else 0,
-        "lloyd_time_ns": lloyd_time, "total_time_ns": lloyd_time + (seed_time if indices is not None else 0),
+    row = {
+        "seed_indices": indices, "seed_time_ns": seed_time,
+        "lloyd_time_ns": lloyd_time, "total_time_ns": lloyd_time + seed_time,
         "seed_distance_evaluations": seed_evaluations,
         "lloyd_distance_evaluations": fit.distance_evaluations,
         "lloyd_iterations": fit.iterations, "converged": fit.converged,
         **evaluate(dataset, indices, initial_distances, fit),
     }
+    if config["dataset"] == "mixture":
+        trials = config["trials"]
+        row.update(setup_time_ns=setup_ns, setup_distance_evaluations=setup_evaluations,
+                   time_ns_amortized=lloyd_time + seed_time + setup_ns / trials,
+                   distance_evaluations_amortized=seed_evaluations + fit.distance_evaluations + setup_evaluations / trials)
+    if isinstance(seeded, PoolSeeding):
+        row.update(_pool_diagnostics(dataset, seeded))
+    return row
 
 
 def benchmark(config, data_dir, progress=print):
@@ -89,6 +116,17 @@ def benchmark(config, data_dir, progress=print):
             )
         manifests.append(manifest)
         for k in config["k"]:
+            scenario = dataset.metadata.get("scenario", {})
+            known_rare_count = len(scenario.get("rare_fractions", [])) if "rare_fractions" in scenario else int(
+                "rare_fraction" in scenario
+            )
+            prepared = {}
+            setup_times = {}
+            for method, initializer in initializers.items():
+                start = perf_counter_ns()
+                setup = initializer.prepare(dataset.points, k, known_rare_count=known_rare_count)
+                prepared[method] = setup
+                setup_times[method] = perf_counter_ns() - start if setup.distance_evaluations else 0
             if compressed is not None:
                 progress(f"{config['name']} / k={k} / {config['trials']} trials per method")
             for trial in range(config["trials"]):
@@ -99,7 +137,8 @@ def benchmark(config, data_dir, progress=print):
                     if method == "oracle" and trial != 0:
                         continue
                     actual_seed = None if method == "oracle" else run_seed
-                    result = _run(config, dataset, k, initializers.get(method), actual_seed, compressed)
+                    result = _run(config, dataset, k, prepared.get(method), setup_times.get(method, 0),
+                                  actual_seed, compressed)
                     rows.append({
                         "experiment": config["name"], "dataset": config["dataset"], "scenario_id": case,
                         "n": len(dataset.points), "dimension": dataset.points.shape[1], "k": k, "data_seed": data_seed,

@@ -14,6 +14,10 @@
     "capped_pp_8",
     "capped_greedy_pp_1",
     "capped_greedy_pp_8",
+    "mixed_sse",
+    "mixed_cap",
+    "enriched_sse",
+    "enriched_cap",
     "oracle"
   ],
   "cap_factor": 4,
@@ -46,6 +50,32 @@
       "class": "kmeans_bench.initialization.capped_greedy_pp:CappedGreedyPlusPlusInitializer",
       "options": {
         "cap_factor": 8
+      }
+    },
+    "mixed_sse": {
+      "class": "kmeans_bench.initialization.pool:PoolInitializer",
+      "options": {
+        "replacement_draws": 0
+      }
+    },
+    "mixed_cap": {
+      "class": "kmeans_bench.initialization.pool:PoolInitializer",
+      "options": {
+        "replacement_draws": 0,
+        "cutoff_multiplier": 4
+      }
+    },
+    "enriched_sse": {
+      "class": "kmeans_bench.initialization.pool:PoolInitializer",
+      "options": {
+        "replacement_draws": "known_rare_count"
+      }
+    },
+    "enriched_cap": {
+      "class": "kmeans_bench.initialization.pool:PoolInitializer",
+      "options": {
+        "replacement_draws": "known_rare_count",
+        "cutoff_multiplier": 4
       }
     }
   },
@@ -238,6 +268,70 @@
       "fraction": 0.01,
       "distance_rms": 10,
       "rare_fraction": 0.05
+    },
+    {
+      "id": "zero_clean",
+      "dimension": 2,
+      "contamination": "none",
+      "rare_fractions": [],
+      "rare_angles_degrees": [],
+      "rare_distance_rms": 5
+    },
+    {
+      "id": "zero_diffuse_5pct",
+      "dimension": 2,
+      "contamination": "diffuse",
+      "rare_fractions": [],
+      "rare_angles_degrees": [],
+      "rare_distance_rms": 5,
+      "fraction": 0.05,
+      "distance_rms": 12
+    },
+    {
+      "id": "one_diffuse_2pct",
+      "dimension": 2,
+      "contamination": "diffuse",
+      "rare_fractions": [
+        0.01
+      ],
+      "rare_angles_degrees": [
+        75
+      ],
+      "rare_distance_rms": 5,
+      "fraction": 0.02,
+      "distance_rms": 8
+    },
+    {
+      "id": "two_equal_diffuse_2pct",
+      "dimension": 2,
+      "contamination": "diffuse",
+      "rare_fractions": [
+        0.01,
+        0.01
+      ],
+      "rare_angles_degrees": [
+        75,
+        245
+      ],
+      "rare_distance_rms": 5,
+      "fraction": 0.02,
+      "distance_rms": 8
+    },
+    {
+      "id": "two_unequal_compact_0p25pct",
+      "dimension": 2,
+      "contamination": "compact",
+      "rare_fractions": [
+        0.02,
+        0.005
+      ],
+      "rare_angles_degrees": [
+        75,
+        245
+      ],
+      "rare_distance_rms": 5,
+      "fraction": 0.0025,
+      "distance_rms": 8
     }
   ]
 }

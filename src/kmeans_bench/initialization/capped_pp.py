@@ -5,6 +5,13 @@ import numpy as np
 from .distance_weighted import DistanceWeightedInitializer
 
 
+def capped_weights(nearest, cap_factor):
+    positive = nearest[nearest > 0]
+    if len(positive):
+        return np.minimum(nearest, cap_factor * np.median(positive))
+    return nearest
+
+
 class CappedPlusPlusInitializer(DistanceWeightedInitializer):
     """Cap D² sampling weights relative to the median positive distance squared."""
 
@@ -14,7 +21,4 @@ class CappedPlusPlusInitializer(DistanceWeightedInitializer):
         self.cap_factor = cap_factor
 
     def _weights(self, nearest):
-        positive = nearest[nearest > 0]
-        if len(positive):
-            return np.minimum(nearest, self.cap_factor * np.median(positive))
-        return nearest
+        return capped_weights(nearest, self.cap_factor)

@@ -1,7 +1,7 @@
 {
-  "started_utc": "2026-12-09T13:02:28.367150+00:00",
+  "started_utc": "2026-12-10T05:43:07.209551+00:00",
   "config_source": "rare_clusters.json",
-  "run_count": 18200,
+  "run_count": 30392,
   "datasets": [
     {
       "scenario_id": "rare_0p5pct_clean",
@@ -6674,6 +6674,1366 @@
         "median": 9.763080768913657,
         "max": 11.42021917979289
       }
+    },
+    {
+      "scenario_id": "one_clean_1pct",
+      "data_seed": 7001,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "fb772b437d71d380797ca8a3267e12edd2bd2b87a81ee57e290a5315813b70b0",
+        "labels": "a34084b49262cb177e69b8e92ab16390fddda084ccbbe5b5c860f5d036125b5b",
+        "means": "cf65642ce34ec72cb05ab32d80d529204211834729b3369235f3bdd3111c1247"
+      },
+      "scenario": {
+        "id": "one_clean_1pct",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1238,
+        1238,
+        1237,
+        1237,
+        50
+      ],
+      "rare_labels": [
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "one_clean_1pct",
+      "data_seed": 7002,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "b800999a67dccb078a718925ee6c3fec114290f4a5eb53c0e2a40c6a259013df",
+        "labels": "a34084b49262cb177e69b8e92ab16390fddda084ccbbe5b5c860f5d036125b5b",
+        "means": "07b9ca81137cf13f7158abe250c74a58974cb78a61264508aa47193554c61ff6"
+      },
+      "scenario": {
+        "id": "one_clean_1pct",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1238,
+        1238,
+        1237,
+        1237,
+        50
+      ],
+      "rare_labels": [
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "one_clean_1pct",
+      "data_seed": 7003,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "937915dbdb1657dc7bc039bd8ddf9600e63d33e6eeb58e2ea65275915659394d",
+        "labels": "a34084b49262cb177e69b8e92ab16390fddda084ccbbe5b5c860f5d036125b5b",
+        "means": "09f979fccf311767f4b8326adbd3376facf18f9553fb7aad3c0704aefa854a21"
+      },
+      "scenario": {
+        "id": "one_clean_1pct",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1238,
+        1238,
+        1237,
+        1237,
+        50
+      ],
+      "rare_labels": [
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "one_clean_1pct",
+      "data_seed": 7004,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "07868a36305aa85bf52d3af48166bf2f3f7d3559c8c9d0b9269e8d4c210af8e2",
+        "labels": "a34084b49262cb177e69b8e92ab16390fddda084ccbbe5b5c860f5d036125b5b",
+        "means": "0c09b84f372bbb2f966808586d7f04d6eee7955474dbd0ebf97e95e7472c350f"
+      },
+      "scenario": {
+        "id": "one_clean_1pct",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1238,
+        1238,
+        1237,
+        1237,
+        50
+      ],
+      "rare_labels": [
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "one_clean_1pct",
+      "data_seed": 7005,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "10d1f0b91e709a0fc6588e3a8b34adf2cf6fa2397aa7545f1c7b6a40f317b6f5",
+        "labels": "a34084b49262cb177e69b8e92ab16390fddda084ccbbe5b5c860f5d036125b5b",
+        "means": "2048bff1b6994c5539aafb2ffe931c82751c6e2e6246ae31e4b5fdc8a397aca4"
+      },
+      "scenario": {
+        "id": "one_clean_1pct",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1238,
+        1238,
+        1237,
+        1237,
+        50
+      ],
+      "rare_labels": [
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "one_clean_1pct",
+      "data_seed": 7006,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "9b52fac13641ec666491a46e6a873fd67e1dbd13036f0f8ac0cb81e3d53d5195",
+        "labels": "a34084b49262cb177e69b8e92ab16390fddda084ccbbe5b5c860f5d036125b5b",
+        "means": "90832aaa96b696aca6f0b6504ee3ef36e32f6c75a70c44d95f62307e0458e1bc"
+      },
+      "scenario": {
+        "id": "one_clean_1pct",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1238,
+        1238,
+        1237,
+        1237,
+        50
+      ],
+      "rare_labels": [
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "one_clean_1pct",
+      "data_seed": 7007,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "c5115606ca98a35ae281118b434ec96a6494a9d066e0a1e0d40378dea3eaedc6",
+        "labels": "a34084b49262cb177e69b8e92ab16390fddda084ccbbe5b5c860f5d036125b5b",
+        "means": "4a9015ff7e06a4f8755585490a836dc49bb9237e5b824b20fb65a57809a064ee"
+      },
+      "scenario": {
+        "id": "one_clean_1pct",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1238,
+        1238,
+        1237,
+        1237,
+        50
+      ],
+      "rare_labels": [
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "one_clean_1pct",
+      "data_seed": 7008,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "f08572ad9a899138192222f940d8abd7137e755be767481479befa6b188e9cc8",
+        "labels": "a34084b49262cb177e69b8e92ab16390fddda084ccbbe5b5c860f5d036125b5b",
+        "means": "cf3cf0a4c3f8f38c674a38185b040759a53a171f2edf2e2aadf799d178bdd85d"
+      },
+      "scenario": {
+        "id": "one_clean_1pct",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1238,
+        1238,
+        1237,
+        1237,
+        50
+      ],
+      "rare_labels": [
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_equal_clean",
+      "data_seed": 7001,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "9e29b415ef4855470053dc6792a4b50caa53d7c35ec95ea1177fbad3493f0b25",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "42ceeb20a8aebab99c0d473b1bdcdb90bf3e3108b9ca312f27000b49a09a7a1f"
+      },
+      "scenario": {
+        "id": "two_equal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_equal_clean",
+      "data_seed": 7002,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "dc7d6ac3f4a64d833f77f74a4776e82a03a31d6188318d50dc3735f66bb32d71",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "1e8c444206bbe09fe289736b542c9c5fe4d33828732018dee336ad022d1bae02"
+      },
+      "scenario": {
+        "id": "two_equal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_equal_clean",
+      "data_seed": 7003,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "cd9f36dd4d4ce161efb58a9b9bfba02f104b0ba74b11627c52e397aeec5c4ffc",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "e66b1c688c613715e1cb498a6fffa3ca08f0459c10a678eb7ef72c748bd52111"
+      },
+      "scenario": {
+        "id": "two_equal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_equal_clean",
+      "data_seed": 7004,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "0b68737986e03c21ea01ae9cac392aa41419ae5b6acbaaa6bf8f9915f48d920c",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "bf5f72c50e3665d07cd07ccbb4bfb905795b811eaa1cb786480a9524b4bf6bec"
+      },
+      "scenario": {
+        "id": "two_equal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_equal_clean",
+      "data_seed": 7005,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "b0c89702501668cdfa97143d98fd6b174985d08a0db670826b54cd23051e0a32",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "63cf6007588da182330554288c118cb19c9cf518c3db6a8a22afe666a9df2134"
+      },
+      "scenario": {
+        "id": "two_equal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_equal_clean",
+      "data_seed": 7006,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "bb88da7329b19ec9ebfe40b30493144fd51e1839ad2e2fc8cd9ff96292fc8de9",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "e47c6f870fb9c8565557cc5051220d569c4a0eb604fca4b27c80747074c9ce0a"
+      },
+      "scenario": {
+        "id": "two_equal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_equal_clean",
+      "data_seed": 7007,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "b952622bd3d1cdf662bcafeed85bd543b62ef2d6f22a814643d98494cf92701d",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "6a9495804e3635494cb46fd9091af16984ac496ff04f9f9c60d6bbe057c3244f"
+      },
+      "scenario": {
+        "id": "two_equal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_equal_clean",
+      "data_seed": 7008,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "2b9832dce6c1f4f978f4c00e0ba442622e7623b2a70a606b0b73171b53485927",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "27e67e597129db0dcedf4ea379d0a61095a33651b0143ac47a262c53c180d718"
+      },
+      "scenario": {
+        "id": "two_equal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_unequal_clean",
+      "data_seed": 7001,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "f8836ed47175ad4015343328dff84076976d3db74ce1aa8390dabd70e05ace0f",
+        "labels": "323bd4a486764de5346e570d0675d837a9fa686b37bf703cdc2f0753bf4d09dd",
+        "means": "42ceeb20a8aebab99c0d473b1bdcdb90bf3e3108b9ca312f27000b49a09a7a1f"
+      },
+      "scenario": {
+        "id": "two_unequal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.02,
+          0.005
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1625,
+        1625,
+        1625,
+        100,
+        25
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_unequal_clean",
+      "data_seed": 7002,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "e8b2e896833022e84f59af826a04173a526be66d3698c9c1548d2c2b13334ca8",
+        "labels": "323bd4a486764de5346e570d0675d837a9fa686b37bf703cdc2f0753bf4d09dd",
+        "means": "1e8c444206bbe09fe289736b542c9c5fe4d33828732018dee336ad022d1bae02"
+      },
+      "scenario": {
+        "id": "two_unequal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.02,
+          0.005
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1625,
+        1625,
+        1625,
+        100,
+        25
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_unequal_clean",
+      "data_seed": 7003,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "57665beaa52affab07f4e22aa36689c9cd032fd93df70e24f02050771b3b65cf",
+        "labels": "323bd4a486764de5346e570d0675d837a9fa686b37bf703cdc2f0753bf4d09dd",
+        "means": "e66b1c688c613715e1cb498a6fffa3ca08f0459c10a678eb7ef72c748bd52111"
+      },
+      "scenario": {
+        "id": "two_unequal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.02,
+          0.005
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1625,
+        1625,
+        1625,
+        100,
+        25
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_unequal_clean",
+      "data_seed": 7004,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "0aec87d9a92d339ed9d85c2741f673d5e47a9b6a584c0650464c15ebc7116808",
+        "labels": "323bd4a486764de5346e570d0675d837a9fa686b37bf703cdc2f0753bf4d09dd",
+        "means": "bf5f72c50e3665d07cd07ccbb4bfb905795b811eaa1cb786480a9524b4bf6bec"
+      },
+      "scenario": {
+        "id": "two_unequal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.02,
+          0.005
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1625,
+        1625,
+        1625,
+        100,
+        25
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_unequal_clean",
+      "data_seed": 7005,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "e7af7310516e58171ff32510e9e28baf58196a7d93646cdc71c69e35d6920797",
+        "labels": "323bd4a486764de5346e570d0675d837a9fa686b37bf703cdc2f0753bf4d09dd",
+        "means": "63cf6007588da182330554288c118cb19c9cf518c3db6a8a22afe666a9df2134"
+      },
+      "scenario": {
+        "id": "two_unequal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.02,
+          0.005
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1625,
+        1625,
+        1625,
+        100,
+        25
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_unequal_clean",
+      "data_seed": 7006,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "9bd3445e388696ab10f98794347d0fc333e6b067a104ba08f5a50a4a919836c8",
+        "labels": "323bd4a486764de5346e570d0675d837a9fa686b37bf703cdc2f0753bf4d09dd",
+        "means": "e47c6f870fb9c8565557cc5051220d569c4a0eb604fca4b27c80747074c9ce0a"
+      },
+      "scenario": {
+        "id": "two_unequal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.02,
+          0.005
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1625,
+        1625,
+        1625,
+        100,
+        25
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_unequal_clean",
+      "data_seed": 7007,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "ad2a3e92b7210de847aef9f9847dd6d6c386eda0d0b57636098396c1e4cd20a7",
+        "labels": "323bd4a486764de5346e570d0675d837a9fa686b37bf703cdc2f0753bf4d09dd",
+        "means": "6a9495804e3635494cb46fd9091af16984ac496ff04f9f9c60d6bbe057c3244f"
+      },
+      "scenario": {
+        "id": "two_unequal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.02,
+          0.005
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1625,
+        1625,
+        1625,
+        100,
+        25
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_unequal_clean",
+      "data_seed": 7008,
+      "shape": [
+        5000,
+        2
+      ],
+      "sha256": {
+        "points": "e7934a5d2ab0a5a67490a93164d0d7e27a8601182296ce21d59ea3a80905661e",
+        "labels": "323bd4a486764de5346e570d0675d837a9fa686b37bf703cdc2f0753bf4d09dd",
+        "means": "27e67e597129db0dcedf4ea379d0a61095a33651b0143ac47a262c53c180d718"
+      },
+      "scenario": {
+        "id": "two_unequal_clean",
+        "dimension": 2,
+        "contamination": "none",
+        "rare_fractions": [
+          0.02,
+          0.005
+        ],
+        "rare_angles_degrees": [
+          75,
+          245
+        ],
+        "rare_distance_rms": 5
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1625,
+        1625,
+        1625,
+        100,
+        25
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 1.4142135623730951,
+      "distribution": "normal"
+    },
+    {
+      "scenario_id": "two_nearby_5d_student_t",
+      "data_seed": 7001,
+      "shape": [
+        5000,
+        5
+      ],
+      "sha256": {
+        "points": "1ee7ec0f99c69aa6badb7097e25dd09449243705297c743cb9d5d688079d9401",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "5fa4a67e58ec2b480b8180e48181eb72447e20a524775f9d3faa1d3a5b95f9d6"
+      },
+      "scenario": {
+        "id": "two_nearby_5d_student_t",
+        "dimension": 5,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          65,
+          97
+        ],
+        "rare_distance_rms": 5,
+        "distribution": "student_t"
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 2.23606797749979,
+      "distribution": "student_t"
+    },
+    {
+      "scenario_id": "two_nearby_5d_student_t",
+      "data_seed": 7002,
+      "shape": [
+        5000,
+        5
+      ],
+      "sha256": {
+        "points": "5b09656aa10a9188e578731406abf8147932ee5289446e39880110b4e840d03a",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "38a8a091a24fc05e6839f5f8f4378304a1b91944a2dd3db9c0cbf86dbe1282e9"
+      },
+      "scenario": {
+        "id": "two_nearby_5d_student_t",
+        "dimension": 5,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          65,
+          97
+        ],
+        "rare_distance_rms": 5,
+        "distribution": "student_t"
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 2.23606797749979,
+      "distribution": "student_t"
+    },
+    {
+      "scenario_id": "two_nearby_5d_student_t",
+      "data_seed": 7003,
+      "shape": [
+        5000,
+        5
+      ],
+      "sha256": {
+        "points": "dcc93eeced0a47297a8812cf3e964cce64f35be6e9f8a66f9556af22c3cfdfb1",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "d89d6da0f7031d3fa4248682de7b97e5c02b183404c726af04605acf1034f3a0"
+      },
+      "scenario": {
+        "id": "two_nearby_5d_student_t",
+        "dimension": 5,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          65,
+          97
+        ],
+        "rare_distance_rms": 5,
+        "distribution": "student_t"
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 2.23606797749979,
+      "distribution": "student_t"
+    },
+    {
+      "scenario_id": "two_nearby_5d_student_t",
+      "data_seed": 7004,
+      "shape": [
+        5000,
+        5
+      ],
+      "sha256": {
+        "points": "28967e00bffd4778261104bc23d5d863cb9092795e050df6531312186e101ccf",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "fa2df315ff3cae26b71f4630d08bb731ab9921d7faeeff3f2b35018d4227b0b7"
+      },
+      "scenario": {
+        "id": "two_nearby_5d_student_t",
+        "dimension": 5,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          65,
+          97
+        ],
+        "rare_distance_rms": 5,
+        "distribution": "student_t"
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 2.23606797749979,
+      "distribution": "student_t"
+    },
+    {
+      "scenario_id": "two_nearby_5d_student_t",
+      "data_seed": 7005,
+      "shape": [
+        5000,
+        5
+      ],
+      "sha256": {
+        "points": "0e7dce5c649db7b190feb17aa83fe2c16f14e8afe6ae77435c8488a3996c6825",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "2a4c7ab85ffb4fef28fcd6eca5d28f4f3740b066036e0cb7a344b7f048f1569f"
+      },
+      "scenario": {
+        "id": "two_nearby_5d_student_t",
+        "dimension": 5,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          65,
+          97
+        ],
+        "rare_distance_rms": 5,
+        "distribution": "student_t"
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 2.23606797749979,
+      "distribution": "student_t"
+    },
+    {
+      "scenario_id": "two_nearby_5d_student_t",
+      "data_seed": 7006,
+      "shape": [
+        5000,
+        5
+      ],
+      "sha256": {
+        "points": "69934f2d6c164b9e88abdba811fc11b81eac7ff9b273e0ff40e7b98dec9041ea",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "499b4e3ad434dcd8c9a1e901cbf159d3f203dc45e911175aa303eebc3440fbe7"
+      },
+      "scenario": {
+        "id": "two_nearby_5d_student_t",
+        "dimension": 5,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          65,
+          97
+        ],
+        "rare_distance_rms": 5,
+        "distribution": "student_t"
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 2.23606797749979,
+      "distribution": "student_t"
+    },
+    {
+      "scenario_id": "two_nearby_5d_student_t",
+      "data_seed": 7007,
+      "shape": [
+        5000,
+        5
+      ],
+      "sha256": {
+        "points": "88a4516e8f22fb90fb120c04b22098f6549184ada451f65edb6171b8c7a52b40",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "1830bf97f1c0c4dfd35c0bfaf7ecfcaa8cb2a09e0e0a43226aaa8c7bdf9edac5"
+      },
+      "scenario": {
+        "id": "two_nearby_5d_student_t",
+        "dimension": 5,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          65,
+          97
+        ],
+        "rare_distance_rms": 5,
+        "distribution": "student_t"
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 2.23606797749979,
+      "distribution": "student_t"
+    },
+    {
+      "scenario_id": "two_nearby_5d_student_t",
+      "data_seed": 7008,
+      "shape": [
+        5000,
+        5
+      ],
+      "sha256": {
+        "points": "89280962d4f0da8906a09ec4b5d5d6bd6e8677570051395b44908e0b753747b4",
+        "labels": "40442356e3093790d54a2ec3a82f6eaa1fef13ae4056447b7171ccc3df9c5f61",
+        "means": "92f527bfc9b41216797bbaa77f79edfa24c6644344cf48235291b3c2409d43da"
+      },
+      "scenario": {
+        "id": "two_nearby_5d_student_t",
+        "dimension": 5,
+        "contamination": "none",
+        "rare_fractions": [
+          0.01,
+          0.01
+        ],
+        "rare_angles_degrees": [
+          65,
+          97
+        ],
+        "rare_distance_rms": 5,
+        "distribution": "student_t"
+      },
+      "n_inliers": 5000,
+      "n_outliers": 0,
+      "inlier_counts": [
+        1634,
+        1633,
+        1633,
+        50,
+        50
+      ],
+      "rare_labels": [
+        3,
+        4
+      ],
+      "outlier_fraction": 0.0,
+      "rms_radius": 2.23606797749979,
+      "distribution": "student_t"
     }
   ],
   "environment": {
@@ -6718,24 +8078,25 @@
     ],
     "source_files_sha256": {
       "__init__.py": "cdb07f3464cc76eaea875251a896e68a36280019d6b1b1c8d48a9b9b39b1c891",
-      "__main__.py": "2ecf76b7d078b0270d19f9637ec0631e1041c0dcf67a624801a6e1dddb0610c5",
-      "config.py": "ae684585061476e3bc79592e0c8b9821f3179de12010d20d1b4636bc610f0cc7",
+      "__main__.py": "e2a2b8be40c531c0522ebd1129e63742805b417c4de9b4cbdc932f245db8a274",
+      "config.py": "4d1f9b38694903403858e7d8b6fe7d80e617a290daa47e26b1f8c1b5fe8a4a62",
       "datasets/__init__.py": "9401ec393d3c4a0af1b26ef8c02a0ce67a0fd0c7557f1be3afab198a462c18d4",
-      "datasets/model.py": "8721b6d081426df723f5cf7adc49c04b993895d2ac81c88d8c4e1fec4c26b632",
+      "datasets/model.py": "9bfb19201c4e20d8e430889b44fb0ee5c694bf382aec33b721550a6235d92d2d",
       "datasets/norm25.py": "6647294058115784abaa249f2c74781ceff71687760f8191cf8487b41c73df32",
       "datasets/real_world.py": "55398cf6a9d44d6aa5551a4ac1c5454a9228ebebf4e73a6a67d000a1708b7d81",
-      "datasets/synthetic.py": "f04a2a613d23e9215c2e75fccf3b0c980fce9c6c5de9bd96a1a297b88a82f3b3",
+      "datasets/synthetic.py": "51e1e4d9df98df48c40a9c5d92b9806eb9af6cbc032c08d800dd26bbd7f48b3c",
       "evaluation/__init__.py": "457757b49b71c69878aa2844648bd9fcd578b99ace44d62a6a1a2a49bedbd5f9",
-      "evaluation/benchmark.py": "f23b0cc841741cab5cb0540c1733c1aed3896eed3252ccba3096406a076ec001",
-      "evaluation/metrics.py": "8af5f37b9da6709f46c8158613c86ff3932034bf542bda04973c03e4283007a5",
-      "evaluation/results.py": "85dd9190fb2f7f6a1c0cbd4250229fd64681655b664e4df318d40f90b7dffbb9",
+      "evaluation/benchmark.py": "ae11f31650d2106ec40d0710256c74bd63e15756967edabb9751b852a0aab5eb",
+      "evaluation/metrics.py": "85917561de6d1a49a2ecf73bfb957fcd97d0042be2610cf8772a7757a16b34bf",
+      "evaluation/results.py": "a711e65bb520508eb1a8907a88f5390baa027109a0b71de2d8a5776f57124309",
       "initialization/__init__.py": "baa5d4acae320bfdb345a9a17cea832d33bcf7656f6efeecbfca642f1e24828c",
-      "initialization/base.py": "219e07925d03d10fcafe225edee952b4a7bb6d866dd68693624267571f71052a",
+      "initialization/base.py": "8473e07b39da7636cd71a27f286b72e2c9726f60790eeb86d0bc209641d75b6a",
       "initialization/capped_greedy_pp.py": "007b0476b8dbba7da9fa92b2e7c6ec64a492d26e14688118d2c53efe5d5ef151",
-      "initialization/capped_pp.py": "1a2db36ee0c06617cdc09c5c9bcf0b7ef11bbec8bc1eaea04b2a47583b75ed20",
+      "initialization/capped_pp.py": "01f3534a1984d025eddd4e6ae656096777f170416ea15f28f5f9d5a1f29e7d6e",
       "initialization/distance_weighted.py": "161df6865bbcfff36c5d85986e4869ec0bfc1c6f83f4d7a313ce384fcda4fae1",
       "initialization/greedy_pp.py": "751b337dfcdf00516bab61ad2349092566e641e50224b5c2fdee3b93aba40922",
       "initialization/kmeans_pp.py": "e3a858bd0815b8d09c021805f7e5d296173adef47a9ac70f9335761af089d688",
+      "initialization/pool.py": "5b888f159e0b8b69db81809134dc16fbd6aa01dc2e60c7e8a3380571369a8917",
       "initialization/sampling.py": "f6613b215de11c6565bbb4f9efc61e6b9992a906fd6b4335e9d980cea0e874dc",
       "initialization/uniform.py": "8bc1cc60e262a50980e1d85616fc0e488bbc60003395fb1d58d967ef1afe5edf",
       "optimization/__init__.py": "540ddd2951a2def906369e3e9e96e876d491fb532a3c142af790e3ad8f676c0d",

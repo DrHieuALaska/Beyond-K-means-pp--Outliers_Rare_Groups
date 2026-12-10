@@ -10,10 +10,13 @@ METRICS = (
     "seed_distance_evaluations", "lloyd_distance_evaluations", "lloyd_iterations", "occupied_clusters",
     "inlier_sse_per_point", "inlier_ari", "mean_centroid_error", "outlier_seed_rate",
     "inlier_seed_coverage", "rare_seeded", "rare_f1",
+    "rare_seed_count", "all_rare_seeded", "rare_f1_min", "rare_pool_count", "all_rare_in_pool",
+    "rare_added_by_replacements", "pool_has_outlier", "time_ns_amortized", "distance_evaluations_amortized",
 )
 PAIRED_METRICS = (
     "final_sse_per_point", "inlier_sse_per_point", "inlier_ari", "outlier_seed_rate",
     "inlier_seed_coverage", "rare_seeded", "rare_f1",
+    "rare_seed_count", "all_rare_seeded", "rare_f1_min",
 )
 
 

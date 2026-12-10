@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from math import sqrt
 
 import numpy as np
@@ -21,6 +22,8 @@ def _component_height(distance_rms):
 
 
 def make_mixture(scenario, seed, n_inliers):
+    if "rare_fractions" in scenario:
+        return MultiRareMixture(scenario, n_inliers).generate(seed)
     geometry_seed, inlier_seed, contamination_seed = np.random.SeedSequence(seed).spawn(3)
     geometry = np.random.default_rng(geometry_seed)
     inlier_rng = np.random.default_rng(inlier_seed)
@@ -80,3 +83,82 @@ def make_mixture(scenario, seed, n_inliers):
         inliers = np.concatenate((inliers, outliers))
         labels = np.concatenate((labels, np.full(n_outliers, -1)))
     return Dataset(inliers, labels, means, 4 if rare_fraction is not None else None, metadata)
+
+
+@dataclass(frozen=True)
+class MultiRareMixture:
+    """Generate five components with explicitly placed genuine rare groups."""
+
+    scenario: dict
+    n_inliers: int
+
+    def generate(self, seed):
+        geometry, noise, contamination = (np.random.default_rng(child) for child in np.random.SeedSequence(seed).spawn(3))
+        dimension = self.scenario["dimension"]
+        axes, _ = np.linalg.qr(geometry.standard_normal((dimension, 2)))
+        radius = sqrt(dimension)
+        means, counts, rare_labels = self._layout(axes, radius)
+        labels = np.repeat(np.arange(len(means)), counts)
+        distribution = self.scenario.get("distribution", "normal")
+        inliers = means[labels] + self._residuals(noise, axes, labels, distribution)
+
+        fraction = self.scenario.get("fraction", 0)
+        n_outliers = round(self.n_inliers * fraction / (1 - fraction))
+        metadata = {
+            "scenario": self.scenario, "n_inliers": self.n_inliers, "n_outliers": n_outliers,
+            "inlier_counts": counts, "rare_labels": list(rare_labels),
+            "outlier_fraction": n_outliers / (self.n_inliers + n_outliers),
+            "rms_radius": radius, "distribution": distribution,
+        }
+        if n_outliers:
+            outliers = self._outliers(contamination, means, radius, n_outliers)
+            distances = cdist(outliers, means).min(axis=1) / radius
+            metadata["outlier_distance_rms"] = {
+                "min": float(distances.min()), "median": float(np.median(distances)), "max": float(distances.max()),
+            }
+            inliers = np.concatenate((inliers, outliers))
+            labels = np.r_[labels, np.full(n_outliers, -1)]
+        return Dataset(inliers, labels, means, metadata=metadata, rare_labels=rare_labels)
+
+    def _layout(self, axes, radius):
+        rare_sizes = [round(self.n_inliers * fraction) for fraction in self.scenario["rare_fractions"]]
+        n_common = 5 - len(rare_sizes)
+        common_size, remainder = divmod(self.n_inliers - sum(rare_sizes), n_common)
+        counts = [common_size + (i < remainder) for i in range(n_common)] + rare_sizes
+        common_angles = 17 + 360 * np.arange(n_common) / n_common
+        common = 3 * radius * self._directions(common_angles) @ axes.T
+        rays = self._directions(self.scenario["rare_angles_degrees"]) @ axes.T
+        rare = rays * _boundary_distance(rays, common, self.scenario["rare_distance_rms"] * radius)[:, None]
+        return np.concatenate((common, rare)), counts, tuple(range(n_common, 5))
+
+    @staticmethod
+    def _directions(angles):
+        radians = np.deg2rad(angles)
+        return np.column_stack((np.cos(radians), np.sin(radians)))
+
+    @staticmethod
+    def _residuals(rng, axes, labels, distribution):
+        shape = len(labels), len(axes)
+        if distribution == "normal":
+            return rng.standard_normal(shape)
+        # Elongate along the placement plane while keeping the total variance fixed.
+        angle = np.deg2rad(31 * labels)
+        c, s = np.cos(angle)[:, None], np.sin(angle)[:, None]
+        long_axis = c * axes[:, 0] + s * axes[:, 1]
+        short_axis = -s * axes[:, 0] + c * axes[:, 1]
+        residual = rng.standard_t(6, size=shape) * sqrt(2 / 3)
+        residual += 0.3 * np.sum(residual * long_axis, axis=1)[:, None] * long_axis
+        residual += (sqrt(2 - 1.3**2) - 1) * np.sum(residual * short_axis, axis=1)[:, None] * short_axis
+        return residual
+
+    def _outliers(self, rng, means, radius, n_outliers):
+        compact = self.scenario["contamination"] == "compact"
+        dimension = means.shape[1]
+        directions = rng.standard_normal((1 if compact else n_outliers, dimension))
+        directions /= np.linalg.norm(directions, axis=1, keepdims=True)
+        gap = self.scenario["distance_rms"] * radius
+        target = gap if compact else rng.uniform(gap, 1.5 * gap, (n_outliers, 1))
+        outliers = directions * _boundary_distance(directions, means, target)[:, None]
+        if compact:
+            outliers = outliers + rng.normal(0, 0.25, (n_outliers, dimension))
+        return outliers

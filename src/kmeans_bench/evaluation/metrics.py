@@ -19,26 +19,32 @@ def evaluate(dataset, indices, initial_distances, fit):
     truth = dataset.labels
     inliers = truth >= 0 # -1 for outliers, 0..k-1 for inliers
     k_true = len(dataset.means)
+    rare_targets = dataset.rare_targets
     metrics["inlier_sse_per_point"] = float(fit.squared_distances[inliers].mean())
     if indices is not None:
         selected = truth[list(indices)]
         metrics["outlier_seed_rate"] = float(np.mean(selected < 0))
         metrics["inlier_seed_coverage"] = np.unique(selected[selected >= 0]).size / k_true
-        if dataset.rare_label is not None:
-            metrics["rare_seeded"] = int(np.any(selected == dataset.rare_label))
+        if rare_targets:
+            rare_seeds = tuple(label for label in rare_targets if label in selected)
+            metrics.update(rare_seeded=int(bool(rare_seeds)), rare_seed_count=len(rare_seeds),
+                           all_rare_seeded=int(len(rare_seeds) == len(rare_targets)), rare_seed_labels=rare_seeds)
 
     if len(fit.centers) == k_true:
         distances = cdist(dataset.means, fit.centers)
         rows, cols = linear_sum_assignment(distances)
         metrics["mean_centroid_error"] = float(distances[rows, cols].mean())
         metrics["inlier_ari"] = adjusted_rand_score(truth[inliers], fit.labels[inliers])
-    if dataset.rare_label is not None:
+    if rare_targets:
         # Match the inlier partition by per-component F1. Every true component
         # has equal weight in this matching, including the rare one.
         counts = contingency_matrix(truth[inliers], fit.labels[inliers])
         denom = counts.sum(axis=1)[:, None] + counts.sum(axis=0)[None, :]
         f1 = 2 * counts / denom
         rows, cols = linear_sum_assignment(f1, maximize=True)
-        rare_match = rows == dataset.rare_label
-        metrics["rare_f1"] = float(f1[rows[rare_match], cols[rare_match]].sum())
+        labels = np.unique(truth[inliers])
+        matches = dict(zip(labels[rows], f1[rows, cols]))
+        scores = tuple(float(matches.get(label, 0)) for label in rare_targets)
+        metrics.update(rare_f1=sum(scores) / len(scores), rare_f1_min=min(scores), rare_labels=rare_targets,
+                       rare_f1_by_group=scores)
     return metrics

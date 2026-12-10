@@ -75,6 +75,8 @@ def _validate_mixture(config):
         _check(type(dimension) is int and dimension >= 2, f"{name}: dimension must be at least 2")
         _check(kind in ("none", "single", "diffuse", "compact", "matched"), f"{name}: invalid contamination")
         allowed = {"id", "dimension", "contamination"}
+        if "rare_fractions" in case:
+            allowed |= _validate_multi_rare_case(case, n)
         if "rare_fraction" in case or kind == "matched":
             allowed.add("rare_fraction")
             rare = case.get("rare_fraction")
@@ -98,3 +100,23 @@ def _validate_mixture(config):
                    and round(n * fraction / (1 - fraction)) > 0, f"{name}: invalid outlier fraction")
         _check(case.keys() <= allowed, f"{name}: unknown scenario fields: {sorted(case.keys() - allowed)}")
         ids.add(name)
+
+
+def _validate_multi_rare_case(case, n):
+    name = case["id"]
+    _check("rare_fraction" not in case and case["contamination"] in ("none", "diffuse", "compact"),
+           f"{name}: rare_fractions supports clean, diffuse, or compact cases")
+    fractions = case["rare_fractions"]
+    _check(isinstance(fractions, list) and len(fractions) <= 4
+           and all(type(f) in (int, float) and 0 < f < 0.2 and round(n * f) > 0 for f in fractions)
+           and sum(round(n * f) for f in fractions) <= n - (5 - len(fractions)),
+           f"{name}: specify up to four rare fractions with rows remaining for common groups")
+    angles = case.get("rare_angles_degrees")
+    _check(isinstance(angles, list) and len(angles) == len(fractions)
+           and all(type(a) in (int, float) and isfinite(a) for a in angles)
+           and len({a % 360 for a in angles}) == len(angles), f"{name}: specify distinct rare angles")
+    distance = case.get("rare_distance_rms")
+    _check(type(distance) in (int, float) and isfinite(distance) and distance >= 3,
+           f"{name}: rare_distance_rms must be at least 3")
+    _check(case.get("distribution", "normal") in ("normal", "student_t"), f"{name}: unknown inlier distribution")
+    return {"rare_fractions", "rare_angles_degrees", "rare_distance_rms", "distribution"}

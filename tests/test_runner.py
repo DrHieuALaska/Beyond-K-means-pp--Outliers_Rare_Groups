@@ -62,7 +62,8 @@ class RunnerTests(unittest.TestCase):
 
             def objective_rows(path):
                 with (path / "runs.csv").open(newline="", encoding="utf-8") as file:
-                    return [{key: value for key, value in row.items() if not key.endswith("_time_ns")}
+                    return [{key: value for key, value in row.items()
+                             if not key.endswith("_time_ns") and key != "time_ns_amortized"}
                             for row in csv.DictReader(file)]
 
             first_rows = objective_rows(output)
@@ -70,3 +71,33 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(sum(row["method"] == "oracle" for row in first_rows), 2)
             for row in first_rows:
                 self.assertLessEqual(float(row["final_sse"]), float(row["initial_sse"]) + 1e-9)
+
+    def test_robustness_runner_records_pool_diagnostics_and_each_rare_group(self):
+        config = {
+            "name": "pool", "dataset": "mixture", "max_iter": 40, "k": [5],
+            "methods": ["kmeans_pp", "enriched_sse", "enriched_cap", "oracle"], "trials": 2, "run_seed": 18,
+            "data_seeds": [1], "n_inliers": 200,
+            "initializers": {
+                "enriched_sse": {"class": "kmeans_bench.initialization.pool:PoolInitializer",
+                                 "options": {"replacement_draws": "known_rare_count"}},
+                "enriched_cap": {"class": "kmeans_bench.initialization.pool:PoolInitializer",
+                                 "options": {"replacement_draws": "known_rare_count", "cutoff_multiplier": 4}},
+            },
+            "scenarios": [{"id": "two", "dimension": 2, "contamination": "none",
+                           "rare_fractions": [0.02, 0.01], "rare_angles_degrees": [75, 245], "rare_distance_rms": 5}],
+        }
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            config_path = root / "cfg.json"
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+            output, count = run(config_path, root, root / "output", progress=lambda _: None)
+            self.assertEqual(count, 7)
+            with (output / "runs.csv").open(newline="", encoding="utf-8") as stream:
+                first = {r["method"]: r for r in csv.DictReader(stream) if r["trial"] == "1"}
+            self.assertEqual(first["enriched_sse"]["pool_indices"], first["enriched_cap"]["pool_indices"])
+            for row in first.values():
+                self.assertEqual(json.loads(row["rare_labels"]), [3, 4])
+                self.assertEqual(float(row["rare_f1_min"]), min(json.loads(row["rare_f1_by_group"])))
+            self.assertEqual(first["enriched_cap"]["replacement_draws"], "2")
+            self.assertGreater(float(first["enriched_cap"]["distance_evaluations_amortized"]),
+                               int(first["enriched_cap"]["seed_distance_evaluations"]))

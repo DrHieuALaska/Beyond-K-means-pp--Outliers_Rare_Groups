@@ -96,3 +96,13 @@ class DatasetTests(unittest.TestCase):
         # Replay uses the same noise draws, so the first outlier's shift is the mean's shift.
         shifted_mean = -rare_mean + (shifted.points[500] - baseline.points[500])
         self.assertAlmostEqual(cdist([shifted_mean], common_means).min() / radius, 10)
+
+    def test_multi_rare_mixture_preserves_two_target_labels_and_paired_inliers(self):
+        scenario = {"id": "two", "dimension": 4, "contamination": "none",
+                    "rare_fractions": [0.02, 0.01], "rare_angles_degrees": [75, 245], "rare_distance_rms": 5}
+        clean = make_mixture(scenario, 17, 500)
+        diffuse = make_mixture({**scenario, "contamination": "diffuse", "fraction": 0.02, "distance_rms": 8}, 17, 500)
+        self.assertEqual(clean.rare_targets, (3, 4))
+        np.testing.assert_array_equal(np.bincount(clean.labels)[-2:], [10, 5])
+        np.testing.assert_array_equal(clean.points, diffuse.points[:500])
+        self.assertGreaterEqual(diffuse.metadata["outlier_distance_rms"]["min"], 8)

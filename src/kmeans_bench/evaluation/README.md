@@ -18,12 +18,12 @@ Each config runs uniform seeding and original k-means++ at **`k = 10, 25, 50`**,
 
 ### Robustness
 
-These benchmarks fit **five centers** to data with **5,000 inliers** from five spherical Gaussian components. Each scenario uses **eight dataset seeds**. On each generated dataset, the runner performs **10 trials for each of nine stochastic methods** and one `oracle` fit. That gives **728 fits per scenario**. Injected contaminants participate in fitting, and their labels allow evaluation on the inliers alone. [Full milestone results](../../../results/milestone/README.md)
+These benchmarks fit **five centers** to mixtures with **5,000 inliers**. Each scenario uses **eight dataset seeds**. On each dataset, the runner performs **10 trials for each of 13 stochastic methods** and one `oracle` fit. That gives **1,048 fits per scenario**. Lloyd uses all rows. Labels allow evaluation on the inliers and each genuine rare group. [Recorded results](../../../results/milestone/README.md#robustness)
 
 | Config | Scenarios | Main question |
 | --- | --- | --- |
-| [Remote outliers](../../../configs/robustness/remote_outliers.json) | 2, 5, 15, and 30 dimensions, with clean controls, single outliers, and diffuse or compact contamination. Contaminated cases include target distances from 3 to 16 RMS radii and diffuse fractions from 0.5% to 10%. Three cases combine diffuse outliers and a genuine rare group. **26 scenarios, 18,928 fits.** | How often do methods seed outliers, and how well do they recover the inlier groups afterward? |
-| [Rare clusters](../../../configs/robustness/rare_clusters.json) | Rare fractions from 0.25% to 10%, with targeted variations of dimension, separation, contaminant distance, and contaminant share in 2, 15, and 30 dimensions. **25 scenarios, 18,200 fits.** | Does the initializer give a legitimate small cluster a center, and does that cluster survive Lloyd's updates? |
+| [Remote outliers](../../../configs/robustness/remote_outliers.json) | Clean controls, isolated outliers, and diffuse or compact contamination in 2, 5, 15, and 30 dimensions. **31 scenarios, 32,488 fits.** | How often do methods seed outliers, and how well do they recover the inlier groups afterward? |
+| [Rare clusters](../../../configs/robustness/rare_clusters.json) | Genuine rare fractions from 0.25% to 10%, with single and paired rare groups, variations in separation, and competing contamination. **29 scenarios, 30,392 fits.** | How often do rare groups appear in the pool, get a seed, and survive Lloyd's updates? |
 
 The inlier RMS radius is `r = √d` for these unit-variance Gaussians. Remote distances are measured to the nearest generating mean. The contamination fraction is the number of injected points divided by the total number of rows after injection. The generator records the realized fraction and distances in `metadata.json`. [Synthetic data generator](../datasets/synthetic.py)
 
@@ -36,9 +36,11 @@ The inlier RMS radius is `r = √d` for these unit-variance Gaussians. Remote di
 | `greedy_pp` | Draws several k-means++ candidates per step and keeps the one that gives the lowest initial SSE with the centers selected so far. The default is `2 + floor(ln(k))` candidates. |
 | `capped_pp_1`, `capped_pp_2`, `capped_pp`, `capped_pp_8` | Cap the squared-distance sampling weight at `cap_factor × median(positive squared distances)` with factors 1, 2, 4, and 8, respectively. |
 | `capped_greedy_pp_1`, `capped_greedy_pp_8` | Draw multiple candidates with the capped weights and keep the candidate that gives the lowest full-data SSE. The default candidate count is the same as for `greedy_pp`. |
+| `mixed_sse`, `mixed_cap` | Build the 15-row mixed pool and prune by SSE or constant-cap SSE. |
+| `enriched_sse`, `enriched_cap` | Replace one draw per known rare group with a local-support proposal and apply the corresponding mixed-pool pruning objective. |
 | `oracle` | Runs Lloyd once from the true inlier means, with all rows included in the fit. This diagnostic shows what happens when the fit starts at known good centers. |
 
-`data_seeds` generate distinct synthetic datasets. The configured `run_seed`, requested `k`, zero-based trial index, and dataset seed determine the derived seed stored in each raw row. Within a trial, the nine stochastic methods in these configs receive the same derived seed and choose the same first row. The runner shuffles method order using a separate derived random stream.
+`data_seeds` generate distinct synthetic datasets. The configured `run_seed`, requested `k`, zero-based trial index, and dataset seed determine the derived seed stored in each raw row. Within a trial, the stochastic methods receive the same derived seed. Pool branches with equal replacement counts share candidate rows. The runner shuffles method order using a separate derived random stream.
 
 Methods in the same experiment share Lloyd's update rule. The fit stops when assignments stabilize or the run reaches the configured iteration limit. An empty cluster keeps its previous center. Intrusion uses [compressed Lloyd](../optimization/compressed_lloyd.py) to skip redundant work while preserving row weights. [Ordinary Lloyd](../optimization/lloyd.py)
 
@@ -69,10 +71,12 @@ These metrics use the generator's labels. Norm25 and the synthetic mixtures prov
 | `mean_centroid_error` | Match fitted centers to generating means one-to-one by minimizing total Euclidean distance. Report the mean matched distance in the input's units. Lower is better. Computed when center counts match. |
 | `outlier_seed_rate` | Selected seed rows labeled as injected contaminants, divided by the number of selected seeds. Lower means fewer centers spent on contaminants during seeding. |
 | `inlier_seed_coverage` | Number of distinct true inlier components represented by the selected rows, divided by the true component count. Higher means more components have an initial seed. |
-| `rare_seeded` | 1 if at least one seed belongs to the genuine rare component, otherwise 0. Its mean is the fraction of trials that seeded that group. |
-| `rare_f1` | F1 for the genuine rare component after fitting, using inlier rows only. The evaluator first matches true and predicted clusters one-to-one to maximize the sum of per-component F1 scores. The rare component's F1 is twice its overlap with the matched cluster divided by the sum of their sizes. An unmatched rare component scores 0. Higher is better. |
+| `rare_seeded`, `rare_seed_count`, `all_rare_seeded` | Whether any genuine rare group got a seed, how many distinct groups got a seed, and whether every rare group got a seed. |
+| `rare_f1_by_group`, `rare_f1`, `rare_f1_min` | Individual genuine rare-group scores, their mean, and their minimum per fit. The evaluator matches true and predicted clusters one-to-one by total F1 on the inliers. An unmatched group scores zero. |
+| `pool_indices`, `rare_pool_count`, `all_rare_in_pool` | Candidate rows before pruning, number of genuine rare groups covered, and whether every rare group is present. |
+| `replacement_draws`, `rare_added_by_replacements`, `pruning_cutoff` | Number of local-support draws, distinct rare groups introduced by those draws, and the squared-loss cap for capped pruning. |
 
-The seed-selection fields require selected row indices, so they are absent for `oracle`. Rare-group fields are defined for scenarios with `rare_fraction`. Unavailable metrics may be missing from that run file's header or blank for individual runs.
+The seed-selection fields require selected row indices, so they are absent for `oracle`. Rare-group fields apply to cases with one or more genuine rare groups. Unavailable metrics may be missing from a run file's header or blank for individual runs.
 
 ### Time and computational work
 
@@ -81,6 +85,7 @@ The seed-selection fields require selected row indices, so they are absent for `
 | `seed_time_ns` | Elapsed initialization time in nanoseconds, including RNG setup and selecting starting centers. The oracle records zero seeding time. |
 | `lloyd_time_ns` | Elapsed time spent fitting Lloyd from the starting centers, in nanoseconds. |
 | `total_time_ns` | Seeding time plus Lloyd time. The paper comparison converts it to seconds. |
+| `time_ns_amortized`, `distance_evaluations_amortized` | Seeding and fitting work plus one share of per-dataset setup. A pool's scale prefit is divided over the configured number of starts. |
 | `seed_distance_evaluations` | Number of row-to-center distances evaluated during seeding. Uniform seeding counts zero. Greedy k-means++ evaluates multiple candidates, which can increase seeding work. |
 | `lloyd_distance_evaluations` | Ordinary Lloyd counts `n × k × (lloyd_iterations + 1)`, including the initial assignment. Compressed Lloyd counts distinct-row candidate checks it actually starts, including checks that stop early, plus final residual calculations. Its count excludes distances between centers. |
 

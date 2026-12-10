@@ -21,8 +21,8 @@ The package also supports a compatible dependency resolution through `python -m 
 | Spam | `configs/reproduction/spam.json` | Archived 58-column representation, same trial grid |
 | Spam features only | `configs/reproduction/spam_features.json` | 57 features with the spam target removed, same trial seeds |
 | Intrusion | `configs/reproduction/intrusion.json` | All 494,019 rows and 35 columns of the authors' archived matrix, same trial grid |
-| Remote outliers | `configs/robustness/remote_outliers.json` | 26 cases across 2, 5, 15, and 30 dimensions, including clean controls and diffuse contamination alongside genuine rare groups |
-| Rare clusters | `configs/robustness/rare_clusters.json` | 25 cases varying dimension, rare-group size and separation, and contaminant size and distance |
+| Remote outliers | `configs/robustness/remote_outliers.json` | 31 cases with clean controls, single outliers, diffuse or compact contamination, and contamination alongside one or two genuine rare groups |
+| Rare clusters | `configs/robustness/rare_clusters.json` | 29 cases varying rare-group count, size, separation, dimension, and competing contamination |
 
 ```powershell
 .venv\Scripts\python -m kmeans_bench configs/reproduction/cloud.json
@@ -57,7 +57,7 @@ src/kmeans_bench/
   __main__.py       CLI and output writing
   config.py         configuration validation
   datasets/         historical inputs, controlled mixtures, dataset manifests
-  initialization/   uniform, original D², greedy D², and capped D² sampling
+  initialization/   direct seeders and mixed or enriched pools with backward pruning
   optimization/     shared Lloyd iterations
   evaluation/       trials, metrics, summaries, and paper comparisons
 configs/
@@ -117,12 +117,14 @@ The two methods use fresh initialization seeds and share the optimizer selected 
 
 ### Robustness
 
-Each scenario uses 5,000 inliers from five spherical Gaussian components with unit coordinate variance. For each of eight dataset seeds, uniform, vanilla k-means++, greedy k-means++, four capped variants, and two capped-greedy variants get ten starts with shared first seeds. Lloyd runs once per generated dataset from the true means as a diagnostic. Cases with the same inlier parameters and data seed reuse their inlier points and labels. Method order is shuffled reproducibly within each trial.
+Each scenario uses five generating components and 5,000 inliers. For each of eight dataset seeds, the nine direct seeders and four pool variants get ten paired starts. Ordinary Lloyd uses all rows and runs once more per dataset from the true means as a diagnostic. Method order is shuffled reproducibly within each trial.
 
 - **Remote outliers.** The inlier RMS radius is `r = √d`. For `single`, `diffuse`, and `compact`, `distance_rms` sets the distance to the nearest generating mean in units of `r`. A single outlier uses that distance. Diffuse outliers extend up to another `0.1r`. Compact outliers have Gaussian jitter around a location at the target distance. For diffuse and compact contamination, `fraction` specifies the outlier share of all rows. The metadata records the realized distances and fraction.
 - **Rare clusters.** `rare_fraction` specifies the rare group's share of inliers. `rare_distance_rms` sets its mean's distance to the nearest common mean, with a default of `√13r`. In a `matched` case, a Gaussian contaminant lies opposite the rare group and has the same covariance. It defaults to the rare group's count and separation. Optional `fraction` sets its share of all rows and optional `distance_rms` sets its own mean's distance to the nearest common mean in units of `r`. The exact fraction can vary slightly with integer counts.
 - **Capped seeding.** The candidate weight is `min(D², cap_factor × median(positive D²))`, recomputed after each chosen center. The sweep uses cap factors 1, 2, 4, and 8. The run files label cap 4 `capped_pp` and use `capped_pp_1`, `capped_pp_2`, and `capped_pp_8` for the other settings. Greedy seeding draws `2 + floor(log(k))` candidates per step by default. [Related work on capped seeding](https://arxiv.org/html/2309.02710)
 - **Capped-greedy seeding.** `capped_greedy_pp_1` and `capped_greedy_pp_8` draw candidates with capped weights and keep the candidate that gives the lowest full-data SSE. At `k = 5` each uses three candidates per step, like ordinary greedy k-means++. Both methods use the same Lloyd optimizer as the baselines.
+- **Mixed and enriched pools.** `PoolInitializer` builds a `3k`-row pool by cycling uniform sampling with capped sampling at factors 1, 2, and 8. The `enriched_*` methods replace the last `m` draws with local-support proposals, where `m` is the known rare-group count supplied by the scenario. The mixed controls use zero replacements. The SSE branches prune by full squared distances. The capped branches limit each squared distance to four times the median squared residual of a short capped-greedy prefit. Ordinary Lloyd receives exactly `k` seeds from either branch. [Pool implementation](src/kmeans_bench/initialization/pool.py)
+- **Multiple rare groups.** In `synthetic.py`, `MultiRareMixture` uses `rare_fractions` and `rare_angles_degrees` to place and size each genuine small group. Its broad diffuse contamination spans the configured distance through 1.5 times that distance. The new scenarios include comparable and unequal pairs and a 5D Student-t case. Legacy `rare_fraction` scenarios use the original generator. [Synthetic generator](src/kmeans_bench/datasets/synthetic.py)
 
 ### Result files
 
@@ -134,6 +136,6 @@ Each scenario uses 5,000 inliers from five spherical Gaussian components with un
 | `paired_deltas.csv` | Method minus vanilla k-means++ on paired trials. The intervals bootstrap dataset-level mean differences, using 4,000 resamples. |
 | `metadata.json` | Source and dataset hashes, realized contamination, environment, and run count |
 
-Inlier ARI compares the nearest-center partition with generating labels after removing injected rows from the evaluation. Inlier SSE uses those same rows and the centers fitted on all points. Rare-cluster F1 uses a one-to-one matching that maximizes the sum of per-component F1 scores. Undefined metrics are blank in the CSV. Original and capped seeding count distances needed to select the centers. Distance calculations solely for reporting the initial SSE fall outside the recorded algorithm time and counters.
+Inlier ARI compares assignments against generating labels on the original rows. Inlier SSE uses those same rows and the centers fitted on all points. The rare-group F1 metrics report the per-group scores, their mean, and their minimum after one-to-one matching. The pool rows also record pre-pruning coverage, selected seeds, and setup work amortized over the configured starts. Distance calculations solely for reporting initial SSE fall outside the algorithm counters. [Evaluation metrics](src/kmeans_bench/evaluation/README.md)
 
-See the [milestone results, including the capped-greedy comparison](results/milestone/README.md) and the [cap sweep used to select the two hybrid settings](results/robustness_cap_sweep/README.md).
+The [current benchmark results](results/milestone/README.md#robustness) include the rulebook findings. Capped-greedy remains the default recommendation. The [cap sweep](results/robustness_cap_sweep/README.md) documents the choice of factors 1 and 8, and branch `P4_seeding` contains the exploratory ablations.

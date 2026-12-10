@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import numpy as np
 
 from kmeans_bench.initialization.capped_greedy_pp import CappedGreedyPlusPlusInitializer
+from kmeans_bench.initialization.pool import CandidatePool, PoolInitializer
 from kmeans_bench.initialization.sampling import seed_centers
 from kmeans_bench.optimization.lloyd import assign, lloyd
 
@@ -64,6 +65,27 @@ class AlgorithmTests(unittest.TestCase):
                 points, 5, np.random.default_rng(5)
             )
             self.assertEqual(regular, hybrid)
+
+    def test_pool_pruning_objectives_choose_different_seeds_on_an_outlier(self):
+        points = np.repeat([0.0, 6.0, 40.0], [40, 13, 1])
+        indices = np.array([0, 40, 53])
+        distances = (points[:, None] - points[indices]) ** 2
+        pool = CandidatePool(indices, distances, distances.size)
+        self.assertEqual(pool.prune(2, None), (0, 53))
+        self.assertEqual(pool.prune(2, 4.0), (0, 40))
+
+    def test_pool_initializers_share_candidates_when_seed_and_replacements_match(self):
+        points = np.random.default_rng(8).normal(size=(35, 3))
+        mixed = PoolInitializer(replacement_draws=0).seed(points, 5, np.random.default_rng(9))
+        sse = PoolInitializer("known_rare_count").prepare(points, 5, known_rare_count=2)
+        capped = PoolInitializer("known_rare_count", cutoff_multiplier=4).prepare(points, 5, known_rare_count=2)
+        a = sse.seed(np.random.default_rng(9))
+        b = capped.seed(np.random.default_rng(9))
+        self.assertEqual(a.pool_indices, b.pool_indices)
+        self.assertEqual(a.pool_indices[:13], mixed.pool_indices[:13])
+        self.assertEqual(len(set(a.pool_indices)), 15)
+        self.assertEqual(len(set(a.indices)), 5)
+        self.assertGreater(sse.distance_evaluations, 0)
 
     def test_lloyd_preserves_center_count_and_returns_nearest_assignments(self):
         points = np.array([[0.0], [1.0], [8.0], [9.0]])
