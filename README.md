@@ -2,6 +2,8 @@
 
 This project reproduces the Cloud, Norm25, Intrusion, and Spam experiments from Arthur and Vassilvitskii's 2007 paper and studies how different seeding methods handle remote outliers and genuine rare clusters. Every experiment runs from a JSON config and saves one row per trial.
 
+The [Manim video guide](manim/README.md) covers how to render the animated explanation and its captions.
+
 ## Run the experiments
 
 From the repository root, create an environment and install the pinned milestone dependencies. The recorded runs used Python 3.14.
